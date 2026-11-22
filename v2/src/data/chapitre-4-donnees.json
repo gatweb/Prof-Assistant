@@ -51,6 +51,18 @@
         ]
       },
       {
+        "id": "ch4-p3",
+        "numero": 3,
+        "titre": "Associer différents types de fichiers à un logiciel",
+        "description": "Choisir le bon programme pour ouvrir, créer ou modifier chaque type de fichier au quotidien (p. 86-89).",
+        "concepts": [
+          { "terme": "Images (.jpg, .png)", "definition": "S'ouvrent avec l'application Photos / Aperçu pour les regarder, ou GIMP / Photopea / Canva pour les retoucher." },
+          { "terme": "Texte & Tableur (.docx, .xlsx)", "definition": "Traitement de texte (Microsoft Word, Google Docs, LibreOffice Writer) pour rédiger ; Tableur (Excel, Sheets, Calc) pour calculer." },
+          { "terme": "Audio & Vidéo (.mp3, .mp4)", "definition": "VLC Media Player est un lecteur gratuit qui lit quasiment tous les formats audio et vidéo sans installer de codecs." },
+          { "terme": "Document figé (.pdf)", "definition": "S'ouvre dans Adobe Acrobat Reader ou directement dans ton navigateur (Chrome, Edge, Firefox) avec la mise en page intacte." }
+        ]
+      },
+      {
         "id": "ch4-p4",
         "numero": 4,
         "titre": "Vocabulaire du réseau",

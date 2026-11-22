@@ -853,11 +853,15 @@ export function createCourseStore() {
           this.selectedModuleId = 'module-0';
           this.activeTab = 'cours';
         }
-        this.tutorMessage = "Salut ! Je suis ton assistant @lt_X pour le cours de Numérique FMTTN. Pose-moi tes questions sur la charte, la sécurité ou la communication !";
+        this.tutorMessage = "Salut ! Je suis ton assistant @lt_X pour le cours de Numérique FMTTN. Pose-moi tes questions sur la charte, la sécurité, l'IA ou les données !";
       } else {
         this.activeTab = 'cours';
         this.tutorMessage = `Salut ! Je suis ton tuteur socratique pour "${this.currentCourse.title}". Pose-moi une question sur le cours ou un exercice !`;
         await this.chargerContenuCoursActif();
+      }
+
+      if (typeof this.syncTutorForCourse === 'function') {
+        this.syncTutorForCourse(this.currentCourse);
       }
 
       if (goToFocus && this.studentViewMode === 'hub') {

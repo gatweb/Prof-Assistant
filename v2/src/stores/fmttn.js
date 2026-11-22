@@ -1597,24 +1597,43 @@ export function createFmttnStore() {
       this.bankIsCorrect = false;
     },
 
+    resetEmailSim() {
+      this.emailSim = {
+        destinataire: 'secretariat@ecole.be',
+        cc: '',
+        cci: '',
+        objet: '',
+        corps: '',
+        hasAttachment: false,
+        validationResults: null
+      };
+    },
+
     analyserEmailSimule() {
-      const text = this.emailSim.corps.toLowerCase();
-      const obj = this.emailSim.objet.trim();
-      const cci = this.emailSim.cci.trim();
+      const corps = String(this.emailSim.corps || '');
+      const text = corps.toLowerCase();
+      const obj = String(this.emailSim.objet || '').trim();
+      const dest = String(this.emailSim.destinataire || '').trim();
+      const cci = String(this.emailSim.cci || '').trim();
+      const userFirst = String(this.user?.nom || '').toLowerCase().trim().split(/\s+/)[0] || '';
+      const userClass = String(this.user?.classe || '').toLowerCase().trim();
 
       const results = {
+        destOk: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dest),
         objetOk: obj.length >= 5 && obj.length <= 80,
-        politesseDebut: text.includes('bonjour') || text.includes('madame') || text.includes('monsieur') || text.includes('cher'),
-        politesseFin: text.includes('cordialement') || text.includes('salutations') || text.includes('bien à vous') || text.includes('merci'),
-        signature: text.includes(this.user.nom.toLowerCase().split(' ')[0]) || text.includes('moreau') || text.includes(this.user.classe.toLowerCase()),
+        politesseDebut: /\b(bonjour|bonsoir|madame|monsieur|cher|chère)\b/.test(text),
+        politesseFin: /\b(cordialement|salutations|bien à vous|merci|bonne journée)\b/.test(text),
+        signature: (userFirst.length >= 2 && text.includes(userFirst)) || (userClass.length >= 2 && text.includes(userClass)) || text.includes('moreau') || /\n[^\n]{2,35}$/.test(corps.trim()),
         cciProtege: cci.includes('@'),
-        pasMajuscules: !/[A-Z]{8,}/.test(this.emailSim.corps)
+        pasMajuscules: corps.trim().length > 0 && !/[A-Z]{8,}/.test(corps)
       };
 
-      results.scoreGlobal = Object.values(results).filter(Boolean).length;
+      // Score sur les 6 critères affichés dans la grille @lt_X
+      const scoredKeys = ['objetOk', 'politesseDebut', 'politesseFin', 'signature', 'cciProtege', 'pasMajuscules'];
+      results.scoreGlobal = scoredKeys.filter(k => results[k]).length;
       this.emailSim.validationResults = results;
 
-      if (results.scoreGlobal >= 5) {
+      if (results.scoreGlobal >= 5 && results.destOk) {
         this.eleveCompetences['NUM-1.P2'] = 'acquis';
         this.eleveCompetences['NUM-1.P6'] = 'acquis';
         this.eleveCompetences['NUM-1.P8'] = 'acquis';

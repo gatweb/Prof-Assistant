@@ -1,42 +1,35 @@
-# ⌨️ Module 6 : Chiffres et Accents Directs
-> **Dactylographie** | 3e Secondaire | Clavier AZERTY Belge
+# ⌨️ Module 6 : Chiffres, Symboles & Accents Directs
+> **Dactylographie & Clavier Pro** | 3e Secondaire | Clavier AZERTY Belge
 
 ---
 
-## 🎯 Objectifs
-- Taper les chiffres 0-9 (ils demandent le Shift sur AZERTY belge !).
-- Réaliser que `é è à ç ù` sont déjà accessibles sans Shift, sur la même rangée.
+## 🎯 Objectifs du module
+- Maîtriser la rangée supérieure du clavier **AZERTY belge** (`& é " ' ( § è ! ç à`).
+- Taper les **chiffres** (`0` à `9`) avec `Maj` (ou le pavé numérique) sans baisser les yeux.
+- Savoir faire `@`, `€`, `#` avec **`Alt Gr`**.
 
 ---
 
-## 🔢 La Rangée des Chiffres
+## 🗺️ Carte express du clavier AZERTY Belge (rangée du haut)
 
-Sur clavier AZERTY belge, **c'est l'inverse d'un clavier anglophone** : les chiffres se tapent avec **Shift**, et sans Shift tu obtiens... des lettres accentuées très utilisées en français !
+| Sans `Maj` (direct) | Avec `Maj` (Shift) | Avec `Alt Gr` | Doigt recommandé |
+|---|---|---|---|
+| `&` | `1` | `\|` | Auriculaire gauche |
+| `é` | `2` | `@` | Annulaire gauche |
+| `"` | `3` | `#` | Majeur gauche |
+| `'` | `4` | — | Index gauche |
+| `(` | `5` | `[` | Index gauche |
+| `§` | `6` | `^` | Index droit |
+| `è` | `7` | — | Index droit |
+| `!` | `8` | — | Majeur droit |
+| `ç` | `9` | `{` | Annulaire droit |
+| `à` | `0` | `}` | Auriculaire droit |
 
-| Touche (même doigt que la ligne supérieure) | Sans Shift | Avec Shift |
-|---|---|---|
-| Auriculaire gauche | `&` | `1` |
-| Annulaire gauche | `é` | `2` |
-| Majeur gauche | `"` | `3` |
-| Index gauche | `'` | `4` |
-| Index gauche | `(` | `5` |
-| Index droit | `§` | `6` |
-| Index droit | `è` | `7` |
-| Majeur droit | `!` | `8` |
-| Annulaire droit | `ç` | `9` |
-| Auriculaire droit | `à` | `0` |
-
-> 🎉 Bonne nouvelle : `é`, `è`, `à`, `ç` — parmi les caractères les plus fréquents du français — se tapent **sans Shift**, directement là où tu as déjà les doigts !
+> 💡 **Astuce pro (`€` et `@`) :** Sur un clavier belge, `Alt Gr + E` donne **`€`** et `Alt Gr + 2` (touche `é`) donne **`@`** !
 
 ---
 
-## 🏋️ Entraînement
-1. Ouvre la leçon **[AgileFingers — Chiffres](https://agilefingers.com/fr)**.
-2. Objectif minimum : **20 mots/minute**, en tapant une suite de nombres et de mots accentués.
-3. Dépose ton score.
-
----
-
-## 📦 Fiche Mémo
-- Chiffres → **toujours avec Shift**.
-- `é è à ç` → **jamais de Shift**, ce sont tes réflexes de touches déjà acquis.
+## 🎮 Défi Pratique (Atelier intégré)
+1. Ouvre l'onglet **🎯 Atelier & Pratique** pour lancer le **moteur de frappe intégré**.
+2. Garde tes index sur les repères **`F`** et **`J`** et reviens-y après chaque chiffre ou accent.
+3. Atteins l'objectif de vitesse et précision pour débloquer tes **+15 XP** !

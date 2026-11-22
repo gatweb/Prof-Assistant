@@ -1765,10 +1765,17 @@
                 <textarea rows="6" x-model="emailSim.corps" class="w-full bg-white p-3 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 font-sans"></textarea>
               </div>
 
-              <div class="flex justify-end pt-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <button 
+                  type="button"
+                  @click="resetEmailSim()"
+                  class="min-h-[42px] px-4 py-2 bg-white text-slate-700 border border-slate-300 font-bold rounded-xl hover:bg-slate-100 transition cursor-pointer touch-manipulation">
+                  ↺ Nouveau brouillon
+                </button>
+                <button 
+                  type="button"
                   @click="analyserEmailSimule()"
-                  class="px-5 py-2.5 bg-blue-600 text-white font-extrabold rounded-xl hover:bg-blue-700 transition flex items-center gap-2 shadow-sm">
+                  class="min-h-[42px] px-5 py-2.5 bg-blue-600 text-white font-extrabold rounded-xl hover:bg-blue-700 transition flex items-center gap-2 shadow-sm cursor-pointer touch-manipulation">
                   <span>🔍</span> Analyser mon e-mail avec la grille @lt_X
                 </button>
               </div>
@@ -1802,6 +1809,10 @@
                     <div class="flex items-center justify-between p-2 rounded-lg" :class="emailSim.validationResults.cciProtege ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'">
                       <span>Usage Cci (protection données)</span>
                       <span class="font-black" x-text="emailSim.validationResults.cciProtege ? '✓' : '—'"></span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded-lg" :class="emailSim.validationResults.pasMajuscules ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'">
+                      <span>Ton poli (sans MAJUSCULES)</span>
+                      <span class="font-black" x-text="emailSim.validationResults.pasMajuscules ? '✓' : '✕'"></span>
                     </div>
                   </div>
                 </template>
@@ -7271,13 +7282,16 @@
         </div>
         <div>
           <div class="font-extrabold text-sm flex items-center gap-1.5">
-            <span>Tuteur FMTTN</span>
+            <span x-text="getTutorHeaderTitle()"></span>
             <span class="w-2 h-2 rounded-full bg-emerald-400" :class="tutorLoading ? 'animate-ping' : 'animate-pulse'"></span>
           </div>
-          <p class="text-xs text-blue-100 font-medium">Assistant socratique @lt_X</p>
+          <p class="text-xs text-blue-100 font-medium truncate max-w-[200px]" x-text="getTutorHeaderSubtitle()"></p>
         </div>
       </div>
-      <button @click="tutorOpen = false" class="text-white/80 hover:text-white text-lg font-bold" aria-label="Fermer">✕</button>
+      <div class="flex items-center gap-2">
+        <button type="button" @click="resetCurrentTutorChat()" class="text-white/80 hover:text-white text-xs font-bold px-2 py-1 rounded-lg hover:bg-white/10 transition cursor-pointer" title="Nouvelle discussion pour ce cours" aria-label="Réinitialiser la discussion">↺</button>
+        <button @click="tutorOpen = false" class="text-white/80 hover:text-white text-lg font-bold cursor-pointer" aria-label="Fermer">✕</button>
+      </div>
     </div>
 
     <div class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50 text-xs">

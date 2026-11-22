@@ -159,9 +159,26 @@ export function subscribeToAuthState(callback) {
     if (user && !user.isAnonymous && user.email) {
       try {
         const idTokenResult = await user.getIdTokenResult();
-        const role = idTokenResult.claims.role;
-        const isAdmin = idTokenResult.claims.admin === true || role === 'admin' || user.email === 'gatweb@gmail.com';
-        const isTeacher = ['enseignant', 'admin'].includes(role) || isAdmin;
+        let role = idTokenResult.claims.role;
+        let isAdmin = idTokenResult.claims.admin === true || role === 'admin' || user.email === 'gatweb@gmail.com';
+        let isTeacher = ['enseignant', 'admin'].includes(role) || isAdmin;
+
+        // Multi-prof : si le collègue a été ajouté dans `enseignants` mais n'a pas encore ses Custom Claims JWT,
+        // synchroniser automatiquement son profil enseignant dès la connexion Google.
+        if (!isTeacher) {
+          try {
+            const syncFn = httpsCallable(functions, "synchroniserProfilEnseignant");
+            const syncRes = await syncFn();
+            if (syncRes?.data?.isTeacher) {
+              await user.getIdToken(true);
+              role = syncRes.data.role || 'enseignant';
+              isAdmin = role === 'admin';
+              isTeacher = true;
+            }
+          } catch (_) {
+            // Non enseignant ou hors ligne : continuer en mode élève normal
+          }
+        }
 
         if (isTeacher) {
           const docSnap = await getDoc(doc(db, "enseignants", user.email.toLowerCase()));
@@ -169,7 +186,7 @@ export function subscribeToAuthState(callback) {
             email: user.email,
             nom: user.displayName || user.email.split('@')[0],
             role: role || (isAdmin ? "admin" : "enseignant"),
-            classes: ["1A", "1B", "1C", "1D"]
+            classes: ["all"]
           };
           callback({
             isLoggedIn: true,

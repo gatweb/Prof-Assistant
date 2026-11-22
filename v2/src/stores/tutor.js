@@ -1,14 +1,37 @@
 import { interrogerTuteurIA } from '../services/firebase.js';
 
+function buildCourseWelcomeMessage(course) {
+  const id = course?.id || 'fmttn-1re';
+  const title = course?.title || 'Numérique FMTTN 1re (@lt_X)';
+  if (id === 'fmttn-1re') {
+    return "Salut ! Je suis ton assistant @lt_X (Tomes 1a & 1b). Pose-moi tes questions sur la charte, le courriel, la cybersécurité, l'IA & les prompts, les fichiers/données ou les logigrammes !";
+  }
+  if (id === 'bureautique-3e') {
+    return "Salut ! Je suis ton tuteur pour Bureautique & Google Workspace (3e). Besoin d'aide sur Google Drive, la mise en page A4, les styles/sommaires automatiques ou les règles de typographie ?";
+  }
+  if (id === 'dactylo-3e') {
+    return "Salut ! Je suis ton coach de Dactylographie (3e) sur clavier AZERTY belge. Demande-moi des astuces de posture, de doigté, d'accents ou d'espaces insécables !";
+  }
+  if (id === 'creation-site-web') {
+    return "Salut ! Je suis ton mentor HTML5 & CSS3. Bloque sur une balise, Flexbox, le modèle de boîte ou un lien ? Montre-moi où tu bloques et je te guide !";
+  }
+  if (id === 'js-uaa5-classic') {
+    return "Salut ! Je suis ton tuteur JavaScript (UAA5). Pose-moi tes questions sur les variables, conditions, boucles ou fonctions — je t'aide à déboguer sans te spoiler la solution !";
+  }
+  return `Salut ! Je suis ton tuteur socratique dédié au cours « ${title} ». Pose-moi une question sur la leçon ou l'exercice en cours !`;
+}
+
 export function createTutorStore() {
   return {
     tutorOpen: false,
     tutorLoading: false,
     tutorMood: 'happy',
     tutorErrorMsg: '',
-    tutorMessage: 'Salut ! Je suis ton assistant @lt_X. Pose-moi une question sur les exercices ou le cours.',
+    tutorActiveCourseId: 'fmttn-1re',
+    tutorHistoriesByCourse: {},
+    tutorMessage: buildCourseWelcomeMessage({ id: 'fmttn-1re' }),
     tutorHistory: [
-      { sender: 'bot', role: 'model', text: 'Bienvenue sur ProfAssistant FMTTN (@lt_X Tome 1a) ! Tu peux me poser des questions sur la charte, les adresses e-mail, la nétiquette, les licences Creative Commons, la signalétique PEGI/BienVu ou la cybersécurité.' }
+      { sender: 'bot', role: 'model', text: buildCourseWelcomeMessage({ id: 'fmttn-1re' }) }
     ],
     studentQuestion: '',
     tutorQuickActions: [
@@ -17,14 +40,72 @@ export function createTutorStore() {
       { id: 'piste', label: '💡 Une piste pour démarrer', prompt: 'Je ne sais pas par où commencer cet exercice. Peux-tu me donner une première petite piste pour démarrer ?' }
     ],
 
+    getTutorHeaderTitle() {
+      const course = this.currentCourse;
+      if (!course || course.id === 'fmttn-1re') return 'Tuteur FMTTN 1re';
+      if (course.id === 'bureautique-3e') return 'Tuteur Bureautique 3e';
+      if (course.id === 'dactylo-3e') return 'Coach Dactylo 3e';
+      return `Tuteur — ${(course.title || 'Cours').slice(0, 26)}`;
+    },
+
+    getTutorHeaderSubtitle() {
+      const course = this.currentCourse;
+      if (!course || course.id === 'fmttn-1re') return 'Assistant @lt_X (Tomes 1a & 1b)';
+      return `Spécialiste : ${course.title || course.id}`;
+    },
+
+    syncTutorForCourse(course) {
+      const targetCourse = course || this.currentCourse || { id: 'fmttn-1re', title: 'Numérique FMTTN 1re (@lt_X)' };
+      const nextId = targetCourse.id || 'fmttn-1re';
+
+      // Sauvegarder l'historique du cours précédent
+      if (this.tutorActiveCourseId && Array.isArray(this.tutorHistory) && this.tutorHistory.length > 0) {
+        this.tutorHistoriesByCourse[this.tutorActiveCourseId] = [...this.tutorHistory];
+      }
+
+      this.tutorActiveCourseId = nextId;
+      this.tutorErrorMsg = '';
+      const welcome = buildCourseWelcomeMessage(targetCourse);
+      this.tutorMessage = welcome;
+
+      if (Array.isArray(this.tutorHistoriesByCourse[nextId]) && this.tutorHistoriesByCourse[nextId].length > 0) {
+        this.tutorHistory = [...this.tutorHistoriesByCourse[nextId]];
+      } else {
+        this.tutorHistory = [{ sender: 'bot', role: 'model', text: welcome }];
+        this.tutorHistoriesByCourse[nextId] = [...this.tutorHistory];
+      }
+    },
+
+    resetCurrentTutorChat() {
+      const targetCourse = this.currentCourse || { id: this.tutorActiveCourseId || 'fmttn-1re' };
+      const cid = targetCourse.id || 'fmttn-1re';
+      const welcome = buildCourseWelcomeMessage(targetCourse);
+      this.tutorErrorMsg = '';
+      this.tutorMessage = welcome;
+      this.tutorHistory = [{ sender: 'bot', role: 'model', text: welcome }];
+      this.tutorHistoriesByCourse[cid] = [...this.tutorHistory];
+    },
+
     getStudentWorkContextForTutor() {
+      const courseId = this.currentCourse?.id || 'fmttn-1re';
       const ws = this.currentCourse?.workspaceType || 'fmttn';
+
+      if (courseId === 'dactylo-3e') {
+        const t = this.typingState || {};
+        return [
+          `Cours : Dactylographie & Clavier Pro (3e) — Module : ${this.currentChapter?.title || ''}`,
+          `Exercice : ${this.currentExercise?.titre || ''}`,
+          `Consigne : ${this.currentExercise?.consigne || ''}`,
+          t.targetText ? `Texte de frappe en cours : "${String(t.targetText).slice(0, 200)}" | Vitesse : ${t.wpm || 0} MPM | Précision : ${t.accuracy || 100}% | Erreurs : ${t.errors || 0}` : ''
+        ].filter(Boolean).join('\n').slice(0, 2200);
+      }
+
       if (ws === 'coding') {
-        const parts = [];
+        const parts = [`Cours : ${this.currentCourse?.title || courseId}`];
         if (this.currentExercise?.titre) parts.push(`Exercice : ${this.currentExercise.titre}`);
-        if (this.codingFiles.html) parts.push(`HTML :\n${this.codingFiles.html}`);
-        if (this.codingFiles.css) parts.push(`CSS :\n${this.codingFiles.css}`);
-        if (this.codingFiles.js) parts.push(`JS :\n${this.codingFiles.js}`);
+        if (this.codingFiles?.html) parts.push(`HTML :\n${this.codingFiles.html}`);
+        if (this.codingFiles?.css) parts.push(`CSS :\n${this.codingFiles.css}`);
+        if (this.codingFiles?.js) parts.push(`JS :\n${this.codingFiles.js}`);
         if (this.codingConsoleLogs?.length) {
           const lastLogs = this.codingConsoleLogs.slice(-3).map(l => `[${l.type}] ${l.text}`).join('\n');
           parts.push(`Derniers messages console :\n${lastLogs}`);
@@ -32,10 +113,10 @@ export function createTutorStore() {
         return parts.join('\n\n').slice(0, 3000);
       }
       if (ws === 'office') {
-        return `Exercice Bureautique : ${this.currentExercise?.titre || ''}\nConsigne : ${this.currentExercise?.consigne || ''}\nLien / Notes de l'élève : ${this.officeDocUrl} ${this.officeNotes}`.trim().slice(0, 2000);
+        return `Cours : ${this.currentCourse?.title || 'Bureautique 3e'} — Module : ${this.currentChapter?.title || ''}\nExercice Bureautique : ${this.currentExercise?.titre || ''}\nConsigne : ${this.currentExercise?.consigne || ''}\nLien / Notes de l'élève : ${this.officeDocUrl || ''} ${this.officeNotes || ''}`.trim().slice(0, 2200);
       }
       if (ws === 'creative') {
-        return `Mission Créative : ${this.currentExercise?.titre || ''}\nConsigne : ${this.currentExercise?.consigne || ''}\nProjet / Démarche de l'élève : ${this.creativeProjectUrl} ${this.creativeNotes}`.trim().slice(0, 2000);
+        return `Cours : ${this.currentCourse?.title || courseId}\nMission Créative : ${this.currentExercise?.titre || ''}\nConsigne : ${this.currentExercise?.consigne || ''}\nProjet / Démarche de l'élève : ${this.creativeProjectUrl || ''} ${this.creativeNotes || ''}`.trim().slice(0, 2000);
       }
       if (ws === 'redaction') {
         return `Rédaction & Argumentation : ${this.currentExercise?.titre || ''}\nThèse : ${this.redactionState?.these || ''}\nTexte de l'élève :\n${this.redactionState?.texteComplet || ''}`.trim().slice(0, 2500);
@@ -47,37 +128,51 @@ export function createTutorStore() {
       if (ws === 'sciences') {
         return `Sciences & Maths : ${this.currentExercise?.titre || ''}\nDonnées : ${this.sciencesState?.donneesConnues || ''}\nFormule : ${this.sciencesState?.formuleLatex || ''}\nCalcul : ${this.sciencesState?.developpementCalcul || ''}\nRésultat : ${this.sciencesState?.resultatFinal || ''} ${this.sciencesState?.uniteSI || ''}`.trim().slice(0, 2000);
       }
+
+      // Contexte FMTTN 1re (@lt_X Tomes 1a & 1b)
       if (this.selectedModuleId === 'escape-game') {
-        return `Escape Game FMTTN — Dossier actif n°${this.egState.activeDossier}`;
+        return `Escape Game FMTTN — Dossier actif n°${this.egState?.activeDossier || 1}`;
       }
       if (this.selectedModuleId === 'module-0') {
         const sit = typeof this.getCurrentCharteSituation === 'function' ? this.getCurrentCharteSituation() : null;
-        return `Module 0 Introduction @lt_X (p. 9-17) — Onglet : ${this.activeTab}\nSituation Charte active : ${sit?.scenario || ''}\n[Corrigé Enseignant de référence (NE PAS donner la réponse brute, guider par questionnement)] : ${sit?.explication || ''} | Ordre de déconnexion : 1. Se déconnecter du site/mail, 2. Effacer ses traces (Ctrl+Maj+Suppr), 3. Fermer le navigateur, 4. Fermer la session de l'ordinateur.`.slice(0, 2500);
+        return `Module 0 Introduction @lt_X (p. 9-17) — Onglet : ${this.activeTab}\nSituation Charte active : ${sit?.scenario || ''}\n[Corrigé Enseignant de référence (NE PAS donner la réponse brute)] : ${sit?.explication || ''} | Ordre de déconnexion : 1. Enregistrer -> 2. Se déconnecter du compte -> 3. Fermer le navigateur -> 4. Fermer la session PC.`.slice(0, 2500);
       }
       if (this.selectedModuleId === 'ch1-communication') {
-        if (this.activeTab === 'decouvre' && typeof this.getCurrentBankQuestion === 'function') {
+        if (this.activeTab === 'pratique' && this.activeFmttnMissionId === 'ch1-atelier-email') {
+          return `Simulateur de courriel (@lt_X p. 50-64) :\nDestinataire : ${this.emailSim?.destinataire || ''}\nCci : ${this.emailSim?.cci || ''}\nObjet : ${this.emailSim?.objet || ''}\nCorps :\n${this.emailSim?.corps || ''}`.slice(0, 2200);
+        }
+        if (this.activeTab === 'pratique' && this.activeFmttnMissionId === 'ch1-projet-app') {
+          return `Projet Chapitre 1 (@lt_X p. 85 — Application éthique) :\nNom : ${this.missionApp?.nom || ''}\nCible : ${this.missionApp?.cible || ''}\nFonction clé : ${this.missionApp?.fonctionUnique || ''}\nRègles : ${this.missionApp?.reglesUsage || ''}`.slice(0, 2200);
+        }
+        if (typeof this.getCurrentBankQuestion === 'function') {
           const qObj = this.getCurrentBankQuestion();
-          return `Chapitre 1 Communication & Collaboration (@lt_X p. 19-86) — Sous-thème : ${this.activeSubthemeKey}\nQuestion active : ${qObj?.q || ''}\nChoix sélectionné par l'élève : ${this.bankUserSelection || 'aucun'}\n[Corrigé Enseignant de référence (INTERDICTION de donner la réponse exacte, poser une question socratique qui oriente l'élève)] : ${qObj?.corrige_enseignant || qObj?.rep || ''}`.slice(0, 2500);
-        }
-        if (this.activeTab === 'pratique') {
-          return `Simulateur de courriel (@lt_X p. 50-55, Checklist 22 critères) :\nObjet : ${this.emailSim.objet}\nDestinataire : ${this.emailSim.destinataire}\nCc : ${this.emailSim.cc}\nCci : ${this.emailSim.cci}\nCorps :\n${this.emailSim.corps}\n[Corrigé Enseignant de référence] : Vérifier l'adresse valide (identifiant@domaine.ext sans espace), l'usage de Cci pour protéger les adresses d'un groupe (RGPD), un objet court et précis, une formule d'appel ("Bonjour Madame/Monsieur,"), un ton poli sans MAJUSCULES (= crier), une formule de congé ("Cordialement,") et la signature (Prénom Nom Classe).`.slice(0, 2500);
-        }
-        if (this.activeTab === 'maitrise') {
-          return `Projet Je Maîtrise Chapitre 1 (@lt_X p. 85 — Inventer une application de communication éthique) :\nNom : ${this.missionApp?.nom || ''}\nPublic cible : ${this.missionApp?.cible || ''}\nFonctionnalité clé : ${this.missionApp?.fonctionUnique || ''}\nRègles éthiques : ${this.missionApp?.reglesUsage || ''}\n[Corrigé Enseignant de référence] : L'application doit définir clairement son objectif, respecter la vie privée (RGPD, pas de revente de données), prévoir un chiffrement (E2EE) et une modération bienveillante contre le cyberharcèlement.`.slice(0, 2500);
+          return `Chapitre 1 Communication (@lt_X) — Sous-thème : ${this.activeSubthemeKey}\nQuestion active : ${qObj?.q || ''}\nChoix élève : ${this.bankUserSelection || 'aucun'}`.slice(0, 2000);
         }
       }
       if (this.selectedModuleId === 'ch2-securite') {
-        if (this.activeTab === 'decouvre' && typeof this.getCurrentBankQuestionSecu === 'function') {
+        if (this.activeTab === 'pratique' && this.activeFmttnMissionId === 'ch2-atelier-http') {
+          return `Chapitre 2 Sécurité — Atelier HTTP vs HTTPS (Scénario actif : ${this.httpSim?.scenarioActif || ''})`;
+        }
+        if (this.activeTab === 'pratique' && this.activeFmttnMissionId === 'ch2-atelier-tri') {
+          const itemsSummary = (this.triDonnees?.items || []).map(i => `${i.label} -> ${i.choixEleve || 'non classé'}`).join(' | ');
+          return `Chapitre 2 Sécurité — Tri Données Actives vs Passives : ${itemsSummary}`.slice(0, 2000);
+        }
+        if (typeof this.getCurrentBankQuestionSecu === 'function') {
           const qObj = this.getCurrentBankQuestionSecu();
-          return `Chapitre 2 Sécurité & Protection des données (@lt_X p. 87-161) — Sous-thème : ${this.activeSubthemeKeySecu}\nQuestion active : ${qObj?.q || ''}\nChoix sélectionné par l'élève : ${this.bankUserSelectionSecu || 'aucun'}\n[Corrigé Enseignant de référence (INTERDICTION de donner la réponse exacte, guider par questionnement socratique)] : ${qObj?.corrige_enseignant || qObj?.rep || ''}`.slice(0, 2500);
+          return `Chapitre 2 Sécurité (@lt_X) — Sous-thème : ${this.activeSubthemeKeySecu}\nQuestion active : ${qObj?.q || ''}\nChoix élève : ${this.bankUserSelectionSecu || 'aucun'}`.slice(0, 2000);
         }
-        if (this.activeTab === 'pratique') {
-          const itemsSummary = (this.triDonnees?.items || []).map(i => `${i.label} -> choix élève: ${i.choixEleve || 'non classé'} (attendu: ${i.typeReel})`).join(' | ');
-          return `Chapitre 2 Je Pratique (@lt_X p. 106-147) :\nScénario HTTP/HTTPS actif : ${this.httpSim?.scenarioActif || ''}\nTri Données Actives vs Passives : ${itemsSummary}\n[Corrigé Enseignant de référence] : 1) HTTPS chiffre la connexion (cadenas 🔒) mais ne garantit JAMAIS que le propriétaire du site est honnête (un site de phishing peut être en HTTPS). 2) Données actives (explicites) = écrites/publiées volontairement (formulaires, posts, messages). Données passives (implicites) = enregistrées automatiquement en arrière-plan (métadonnées GPS/heure d'une photo, cookies, adresse IP, historique, temps d'écran).`.slice(0, 2500);
-        }
-        if (this.activeTab === 'maitrise') {
-          return `Chapitre 2 Je Maîtrise (@lt_X p. 148-161 — Campagne Citoyenne & Mindmap 3P) :\nThème : ${this.missionSecu?.typeCampagne || ''}\nSlogan : ${this.missionSecu?.slogan || ''}\nRéflexe 1 : ${this.missionSecu?.reflexe1 || ''}\nRéflexe 2 : ${this.missionSecu?.reflexe2 || ''}\nRéflexe 3 : ${this.missionSecu?.reflexe3 || ''}\n[Corrigé Enseignant de référence] : En cas de cyberharcèlement (puni par l'Art. 442bis du Code pénal belge) : 1) Ne pas répondre et faire une capture d'écran (preuve), 2) Bloquer l'auteur ET Signaler à la plateforme, 3) En parler à un adulte de confiance et appeler le 103 (Écoute-Enfants) ou le 116 000 (Child Focus). Contre la cyberdépendance : Mindmap des 3P (Prévenir, Protéger, Proposer).`.slice(0, 2500);
-        }
+      }
+      if (this.selectedModuleId === 'ch3-ia') {
+        const q = typeof this.getCurrentTome1bQuestion === 'function' ? this.getCurrentTome1bQuestion('ch3') : null;
+        return `Chapitre 3 Tome 1b : Intelligence Artificielle* (@lt_X p. 9-72) — Mission : ${this.activeFmttnMissionId || 'leçon'}\n${q ? 'Question active : ' + q.question : 'Notions : IA vs IA générative, 4 étapes du Machine Learning, hallucinations, biais, écologie, Charte L\'IA et moi, Prompt en 5 étapes.'}`.slice(0, 2000);
+      }
+      if (this.selectedModuleId === 'ch4-donnees') {
+        const q = typeof this.getCurrentTome1bQuestion === 'function' ? this.getCurrentTome1bQuestion('ch4') : null;
+        return `Chapitre 4 Tome 1b : Informations et Données (@lt_X p. 73-126) — Mission : ${this.activeFmttnMissionId || 'leçon'}\n${q ? 'Question active : ' + q.question : 'Notions : Hardware/Software, RAM/ROM, extensions et logiciels, réseau (routeur, IP, Wi-Fi/Ethernet), tailles o/Ko/Mo/Go/To, Enregistrer vs Exporter PDF, arborescence.'}`.slice(0, 2000);
+      }
+      if (this.selectedModuleId === 'ch5-creation') {
+        const q = typeof this.getCurrentTome1bQuestion === 'function' ? this.getCurrentTome1bQuestion('ch5') : null;
+        return `Chapitre 5 Tome 1b : Création de Contenus (@lt_X p. 127-172) — Mission : ${this.activeFmttnMissionId || 'leçon'}\n${q ? 'Question active : ' + q.question : 'Notions : traitement de texte, variables vs constantes, écologie numérique, Fake News (mésinformation vs désinformation), algorithme, logigramme, Scratch.'}`.slice(0, 2000);
       }
       return `Module FMTTN : ${this.selectedModuleId} (${this.activeTab})`;
     },
@@ -92,43 +187,33 @@ export function createTutorStore() {
     },
 
     getLocalFallbackResponse(q) {
-      let reponse = "Mode hors ligne actif : vérifie bien les consignes et les indices de l'activité à gauche !";
+      const courseId = this.currentCourse?.id || 'fmttn-1re';
       const lower = q.toLowerCase();
 
+      if (courseId === 'dactylo-3e') {
+        return "Mode hors ligne (Dactylo 3e) : garde tes index sur les repères F et J, regarde l'écran plutôt que tes doigts, et privilégie la précision (≥ 90%) avant la vitesse !";
+      }
+      if (courseId === 'bureautique-3e') {
+        if (lower.includes('sommaire') || lower.includes('table des matières')) {
+          return "Pour générer une table des matières automatique, applique d'abord les styles 'Titre 1' et 'Titre 2' puis clique sur Insertion > Table des matières.";
+        }
+        if (lower.includes('insécable') || lower.includes('espace')) {
+          return "L'espace insécable (Ctrl+Maj+Espace) empêche un signe double (: ; ? !) de se retrouver seul en début de ligne.";
+        }
+        return "Mode hors ligne (Bureautique 3e) : vérifie la mise en page (A4, marges 2,5 cm), l'alignement justifié (Ctrl+Maj+J) et le partage Drive en mode Commentateur/Lecteur.";
+      }
+
+      let reponse = "Mode hors ligne actif : vérifie bien les consignes et les indices de l'activité !";
       if (lower.includes('cci') || lower.includes('cc')) {
-        reponse = "Rappelle-toi de l'astuce (@lt_X p. 39) : 'Cci' = Copie carbone Invisible ! Si tu écris à 30 personnes, pourquoi ne doivent-elles pas voir les adresses e-mail de tout le monde (RGPD) ?";
+        reponse = "Astuce (@lt_X p. 39) : 'Cci' = Copie carbone Invisible ! Utile pour protéger les adresses e-mail d'un groupe (RGPD).";
       } else if (lower.includes('https') || lower.includes('http') || lower.includes('cadenas')) {
-        reponse = "Rappelle-toi (@lt_X p. 106) : le 'S' de HTTPS = Secure (la communication est chiffrée avec un cadenas 🔒). Mais attention au piège : un cadenas prouve-t-il que le propriétaire du site est honnête ?";
-      } else if (lower.includes('pegi') || lower.includes('bienvu') || lower.includes('goedgezien')) {
-        reponse = "Attention au piège classique (@lt_X p. 98-103) : le chiffre PEGI (3, 7, 12, 16, 18) ou BienVu au cinéma indique l'âge minimum pour protéger ta sensibilité, jamais la difficulté du jeu !";
-      } else if (lower.includes('active') || lower.includes('passive') || lower.includes('trace') || lower.includes('métadonnée') || lower.includes('metadonnee')) {
-        reponse = "Astuce (@lt_X p. 114-115) : une donnée active (explicite), c'est ce que tu tapes ou postes volontairement. Une donnée passive (implicite), c'est ce que la machine enregistre en coulisses (métadonnées d'une photo, cookies, IP, géolocalisation).";
-      } else if (lower.includes('harcèlement') || lower.includes('bloquer') || lower.includes('signaler') || lower.includes('442')) {
-        reponse = "Règle d'or @lt_X (p. 110 & 140) : Bloquer te protège TOI ; Signaler protège TOUT LE MONDE. Réflexes : 1. Capture d'écran 2. Bloquer & Signaler 3. Parler à un adulte ou appeler le 103 (Écoute-Enfants) / 116 000 (Child Focus).";
-      } else if (lower.includes('creative commons') || lower.includes('licence') || lower.includes('droit d\'auteur')) {
-        reponse = "Repère les 4 symboles Creative Commons (@lt_X p. 69) : BY = citer l'auteur, NC = pas d'usage commercial, SA = partager sous la même licence, ND = pas de modification !";
-      } else if (lower.includes('téléverser') || lower.includes('télécharger') || lower.includes('upload') || lower.includes('download')) {
-        reponse = "Pense au sens de la flèche (@lt_X p. 82) : Téléverser (Upload ⬆️) = envoyer un fichier DE ton appareil VERS Internet. Télécharger (Download ⬇️) = récupérer un fichier DEPUIS Internet VERS ton appareil.";
-      } else if (lower.includes('fomo') || lower.includes('attention') || lower.includes('multitâche') || lower.includes('switching')) {
-        reponse = "Le cerveau ne fait pas deux tâches réfléchies en même temps (@lt_X p. 119) : il fait du 'task switching' qui fatigue et augmente les erreurs. Et le FOMO, c'est la 'peur de rater quelque chose' !";
-      } else if (lower.includes('3p') || lower.includes('dépendance') || lower.includes('déconnexion')) {
-        reponse = "Pense à la Mindmap des 3P (@lt_X p. 157) : P1 Prévenir (mode avion à 22h, tél hors chambre), P2 Protéger (limites de temps, repas sans écran), P3 Proposer (sport, lecture, amis) !";
-      } else if (lower.includes('2fa') || lower.includes('double')) {
-        reponse = "La double authentification (2FA), c'est comme avoir une clé normale PLUS un code secret temporaire sur ton téléphone : impossible d'entrer avec seulement le mot de passe !";
-      } else if (lower.includes('sommaire') || lower.includes('table des matières')) {
-        reponse = "Pour générer une table des matières automatique, as-tu bien appliqué les styles 'Titre 1' et 'Titre 2' avant de cliquer sur 'Insertion > Table des matières' ?";
-      } else if (lower.includes('insécable') || lower.includes('espace')) {
-        reponse = "L'espace insécable évite qu'un signe de ponctuation double (: ; ? !) se retrouve orphelin au début de la ligne suivante. Raccourci : Ctrl+Maj+Espace !";
-      } else if (lower.includes('drive') || lower.includes('partage') || lower.includes('lecteur')) {
-        reponse = "Dans Drive, assure-toi de choisir 'Tous les utilisateurs disposant du lien' et sélectionne le rôle 'Lecteur' pour que le professeur puisse corriger sans modifier ton fichier.";
-      } else if (lower.includes('balise') || lower.includes('fermer') || lower.includes('fermeture')) {
-        reponse = "Vérifie bien que chaque balise ouvrante comme <div> ou <p> possède sa balise fermante correspondante (</div>, </p>).";
-      } else if (lower.includes('flexbox') || lower.includes('aligner') || lower.includes('centrer')) {
-        reponse = "Pour centrer un élément avec Flexbox : place 'display: flex;', 'justify-content: center;' et 'align-items: center;' sur le conteneur parent !";
-      } else if (lower.includes('variable') || lower.includes('let') || lower.includes('const')) {
-        reponse = "En JavaScript, utilise 'const' pour une valeur fixe, ou 'let' si sa valeur doit changer au cours du programme.";
-      } else if (lower.includes('prompt') || lower.includes('ia') || lower.includes('image')) {
-        reponse = "Attention avec l'IA (@lt_X p. 46 & 77) : ne mets jamais de données personnelles (nom, photo, adresse) dans un prompt, et utilise l'IA pour comprendre, jamais pour copier-coller sans réfléchir !";
+        reponse = "Astuce (@lt_X p. 106) : le 'S' de HTTPS chiffre la connexion 🔒, mais ne prouve jamais que le propriétaire du site est honnête !";
+      } else if (lower.includes('prompt') || lower.includes('ia')) {
+        reponse = "Méthode @lt_X Tome 1b : structure ton prompt en 5 étapes (1. Rôle, 2. Tâche, 3. Contexte, 4. Format, 5. Ajustement) et ne partage jamais de données personnelles !";
+      } else if (lower.includes('logigramme') || lower.includes('losange') || lower.includes('scratch')) {
+        reponse = "Rappel Ch. 5 : Ovale = Début/Fin, Rectangle arrondi = Action, Losange = Condition (Oui/Non). Pour un triangle équilatéral dans Scratch : 360° ÷ 3 = 120° !";
+      } else if (lower.includes('ko') || lower.includes('mo') || lower.includes('go') || lower.includes('octet')) {
+        reponse = "Rappel Ch. 4 : l'ordre croissant est o < Ko < Mo < Go < To (chaque palier vaut 1 024 fois le précédent).";
       }
       return reponse;
     },
@@ -136,6 +221,12 @@ export function createTutorStore() {
     async envoyerQuestionTuteur(presetQuestion = null, explicitContext = null) {
       const q = (typeof presetQuestion === 'string' ? presetQuestion : this.studentQuestion).trim();
       if (!q || this.tutorLoading) return;
+
+      // S'assurer que l'historique correspond bien au cours actif
+      const activeCourseId = this.currentCourse?.id || 'fmttn-1re';
+      if (this.tutorActiveCourseId !== activeCourseId) {
+        this.syncTutorForCourse(this.currentCourse);
+      }
 
       this.tutorErrorMsg = '';
 
@@ -151,7 +242,6 @@ export function createTutorStore() {
       this.tutorMood = 'thinking';
       this.tutorLoading = true;
 
-      // Phase 11 : Comptabiliser l'appel au tuteur pour la vue classe en direct (signal « bloqué »)
       this.studentTutorCallsCount = (this.studentTutorCallsCount || 0) + 1;
       if (typeof this.syncCurrentStudentProgress === 'function') {
         this.syncCurrentStudentProgress();
@@ -160,6 +250,7 @@ export function createTutorStore() {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         const localReply = this.getLocalFallbackResponse(q);
         this.tutorHistory.push({ sender: 'bot', role: 'model', text: localReply });
+        this.tutorHistoriesByCourse[activeCourseId] = [...this.tutorHistory];
         this.tutorMood = 'happy';
         this.tutorLoading = false;
         return;
@@ -170,13 +261,14 @@ export function createTutorStore() {
         const response = await interrogerTuteurIA({
           question: q,
           historique: historySnapshot,
-          idExercice: this.currentExercise?.id || this.selectedModuleId,
-          courseId: this.currentCourse?.id || 'fmttn-1re',
+          idExercice: this.currentExercise?.id || this.activeFmttnMissionId || this.selectedModuleId,
+          courseId: activeCourseId,
           contexteEleve: contextToSend
         });
 
         if (response) {
           this.tutorHistory.push({ sender: 'bot', role: 'model', text: response });
+          this.tutorHistoriesByCourse[activeCourseId] = [...this.tutorHistory];
           this.tutorMood = 'happy';
           this.tutorLoading = false;
           return;
@@ -194,7 +286,7 @@ export function createTutorStore() {
         } else if (code.includes('permission-denied') && err?.message) {
           errMsg = err.message;
         } else if (code.includes('unauthenticated')) {
-          errMsg = "Session expirée. Recharge la page pour te reconnecter.";
+          errMsg = "Connexion Google requise pour discuter avec le tuteur IA.";
         } else if (code.includes('invalid-argument') && err?.message) {
           errMsg = err.message;
         }

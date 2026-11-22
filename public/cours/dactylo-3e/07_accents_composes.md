@@ -1,37 +1,32 @@
-# ⌨️ Module 7 : Les Accents Composés (Touches Mortes)
-> **Dactylographie** | 3e Secondaire | Clavier AZERTY Belge
+# ⌨️ Module 7 : Accents Composés (`^` et `¨`) & Majuscules Accentuées
+> **Dactylographie & Clavier Pro** | 3e Secondaire | Clavier AZERTY Belge
 
 ---
 
-## 🎯 Objectifs
-- Comprendre le principe d'une **touche morte**.
-- Taper les accents circonflexe (â ê î ô û) et tréma (ë ï ü).
+## 🎯 Objectifs du module
+- Maîtriser les **touches mortes** (`^` circonflexe et `¨` tréma) sur clavier AZERTY belge.
+- Savoir accentuer les **majuscules** (`É`, `À`, `Ç`, `Ê`) — obligatoire en français !
 
 ---
 
-## 💀 Qu'est-ce qu'une Touche Morte ?
+## 🧩 Comment fonctionnent les touches mortes ?
 
-Contrairement à `é` ou `è` (une seule touche = une seule lettre), le circonflexe et le tréma demandent **deux appuis successifs** :
+Une **touche morte** n'affiche rien quand tu appuies dessus la première fois : elle attend la voyelle qui suit pour se combiner avec elle !
 
-1. Appuie sur la touche morte (elle n'affiche rien toute seule).
-2. Appuie sur la voyelle → les deux se combinent.
-
-| Accent | Touche (auriculaire droit, à côté de `P`) | Exemple |
+| Symbole voulu | Manipulation (2 temps) | Exemples |
 |---|---|---|
-| Circonflexe `^` | Sans Shift, puis la voyelle | `^` + `a` = `â` |
-| Tréma `¨` | Avec Shift, puis la voyelle | Shift+`^` + `e` = `ë` |
+| **Accent circonflexe (`^`)** | Appuie sur `^`, **relâche**, puis tape la voyelle | `ê` (*forêt*), `â` (*âge*), `î` (*île*), `ô` (*hôtel*), `û` (*sûr*) |
+| **Tréma (`¨`)** | `Maj + ^`, **relâche**, puis tape la voyelle | `ë` (*Noël*), `ï` (*maïs*, *naïf*), `ü` (*capharnaüm*) |
+| **Majuscule avec `^`** | Appuie sur `^`, relâche, puis `Maj + E` | `Ê` (*Être*) |
 
-> ⚠️ Si tu appuies deux fois sur la touche morte, ou si tu appuies sur une consonne juste après, elle affiche `^` ou `¨` tout seul au lieu de se combiner.
+> ⚠️ **Idée reçue à oublier !** En français, **les majuscules DOIVENT être accentuées** (ex. *ÉCOLE*, *À bientôt*, *Ça va*). L'Académie française et la norme belge NBN sont formelles !
+
+### ⚡ Raccourcis utiles pour les majuscules accentuées
+- **Chromebook / Google Docs** : `Insertion > Caractères spéciaux` ou maintien de la touche / clavier international.
+- **Windows (pavé numérique)** : `Alt + 0201` = **`É`**, `Alt + 0192` = **`À`**, `Alt + 0199` = **`Ç`**.
 
 ---
 
-## 🏋️ Entraînement
-1. Tape une liste de 10 mots contenant chacun un accent circonflexe ou un tréma (`forêt`, `île`, `Noël`, `août`...).
-2. Dépose ta liste dans l'exercice de ce module.
-
----
-
-## 📦 Fiche Mémo
-- Touche morte = **rien ne s'affiche tant que tu n'as pas tapé la voyelle après**.
-- `^` (sans Shift) → accent circonflexe.
-- `¨` (avec Shift) → tréma.
+## 🎮 Défi Pratique (Atelier intégré)
+1. Clique sur **🎯 Atelier & Pratique** ci-dessus.
+2. Entraîne-toi sur le texte d'accents composés dans le **moteur de frappe intégré** sans oublier un seul `^` ni `¨` !
