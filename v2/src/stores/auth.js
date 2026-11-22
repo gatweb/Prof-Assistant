@@ -8,6 +8,7 @@ import {
   saveEleveProgression, 
   chargerProgressionEleveReelle,
   subscribeToStudentOwnProgression,
+  subscribeToStudentOwnSubmissions,
   acquitterAvertissementSpamEleve,
   getClassMappings,
   cleanDuplicatesAndArchiveOldStudentsInDb
@@ -424,6 +425,18 @@ export function createAuthStore() {
         if (this.unsubscribeOwnProgression) {
           this.unsubscribeOwnProgression();
         }
+        if (this.unsubscribeOwnSubmissions) {
+          this.unsubscribeOwnSubmissions();
+        }
+        this.unsubscribeOwnSubmissions = subscribeToStudentOwnSubmissions(
+          this.user.email,
+          this.user.id,
+          (liveSubs) => {
+            if (Array.isArray(liveSubs)) {
+              this.studentSubmissionsHistory = liveSubs;
+            }
+          }
+        );
         this.unsubscribeOwnProgression = subscribeToStudentOwnProgression(
           this.user.classe,
           this.user.email,

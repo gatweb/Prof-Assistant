@@ -746,10 +746,11 @@
                 <template x-for="ex in getExercisesForChapter(mod)" :key="ex.id">
                   <button
                     @click="ouvrirModeFocus({ chapterId: mod.id, exercise: ex, tab: 'pratique' })"
-                    :class="getStudentExerciseStatus(ex) === 'valide' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : (getStudentExerciseStatus(ex) === 'pending' ? 'bg-amber-50 border border-amber-200 text-amber-800' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800')"
+                    :class="getStudentExerciseStatus(ex) === 'valide' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : (getStudentExerciseStatus(ex) === 'a_corriger' ? 'bg-rose-50 border-2 border-rose-400 text-rose-800 font-black' : (getStudentExerciseStatus(ex) === 'pending' ? 'bg-amber-50 border border-amber-200 text-amber-800' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800'))"
                     class="px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
-                    <span x-text="getStudentExerciseStatus(ex) === 'valide' ? '✅' : (getStudentExerciseStatus(ex) === 'pending' ? '⏳' : (ex.isQuizz ? '⚡' : '🎯'))"></span>
+                    <span x-text="getStudentExerciseStatus(ex) === 'valide' ? '✅' : (getStudentExerciseStatus(ex) === 'a_corriger' ? '⚠️' : (getStudentExerciseStatus(ex) === 'pending' ? '⏳' : (ex.isQuizz ? '⚡' : '🎯')))"></span>
                     <span x-text="ex.titre || ex.title"></span>
+                    <span x-show="getStudentExerciseStatus(ex) === 'a_corriger'" class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black uppercase">À corriger</span>
                   </button>
                 </template>
               </div>
@@ -3649,10 +3650,11 @@
           <template x-for="(ex, idx) in getCurrentChapterExercises()" :key="ex.id || idx">
             <button 
               @click="selectionnerExercice(ex)"
-              :class="currentExercise?.id === ex.id ? 'bg-slate-900 text-white shadow-xs ring-2 ring-slate-900/20' : (getStudentExerciseStatus(ex) === 'valide' ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100' : (getStudentExerciseStatus(ex) === 'pending' ? 'bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100' : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'))"
-              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer">
-              <span x-text="getStudentExerciseStatus(ex) === 'valide' ? '✅' : (getStudentExerciseStatus(ex) === 'pending' ? '⏳' : (ex.isQuizz ? '⚡' : '🎯'))"></span>
+              :class="currentExercise?.id === ex.id ? 'bg-slate-900 text-white shadow-xs ring-2 ring-slate-900/20' : (getStudentExerciseStatus(ex) === 'valide' ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100' : (getStudentExerciseStatus(ex) === 'a_corriger' ? 'bg-rose-50 text-rose-800 border-2 border-rose-400 hover:bg-rose-100' : (getStudentExerciseStatus(ex) === 'pending' ? 'bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100' : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100')))"
+              class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer touch-manipulation">
+              <span x-text="getStudentExerciseStatus(ex) === 'valide' ? '✅' : (getStudentExerciseStatus(ex) === 'a_corriger' ? '⚠️' : (getStudentExerciseStatus(ex) === 'pending' ? '⏳' : (ex.isQuizz ? '⚡' : '🎯')))"></span>
               <span x-text="(idx + 1) + '. ' + (ex.titre || 'Activité')"></span>
+              <span x-show="getStudentExerciseStatus(ex) === 'a_corriger'" class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black uppercase">À corriger</span>
             </button>
           </template>
         </div>
@@ -3664,6 +3666,45 @@
           <span>Relire la leçon</span>
         </button>
       </div>
+
+      <!-- 💬 BANDEAU RETOUR DU PROFESSEUR (À corriger / Validé / Commentaire & Note) -->
+      <template x-if="currentExercise && getStudentExerciseSubmission(currentExercise)">
+        <div
+          :class="getStudentExerciseStatus(currentExercise) === 'a_corriger'
+            ? 'bg-rose-50 border-2 border-rose-400 text-rose-950'
+            : (getStudentExerciseStatus(currentExercise) === 'valide'
+              ? 'bg-emerald-50 border-2 border-emerald-300 text-emerald-950'
+              : 'bg-amber-50 border border-amber-300 text-amber-950')"
+          class="rounded-3xl p-5 sm:p-6 shadow-xs space-y-2.5" role="status" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl" x-text="getStudentExerciseStatus(currentExercise) === 'a_corriger' ? '⚠️' : (getStudentExerciseStatus(currentExercise) === 'valide' ? '✅' : '⏳')"></span>
+              <h4 class="font-black text-sm sm:text-base"
+                  x-text="getStudentExerciseStatus(currentExercise) === 'a_corriger'
+                    ? 'Correction demandée par ton professeur'
+                    : (getStudentExerciseStatus(currentExercise) === 'valide'
+                      ? 'Travail validé par ton professeur !'
+                      : 'Travail remis — en attente de correction du professeur')"></h4>
+            </div>
+            <template x-if="getStudentExerciseSubmission(currentExercise)?.note_suggeree !== null && getStudentExerciseSubmission(currentExercise)?.note_suggeree !== undefined && getStudentExerciseStatus(currentExercise) !== 'pending'">
+              <span class="px-3 py-1 rounded-full font-black text-xs"
+                    :class="getStudentExerciseStatus(currentExercise) === 'a_corriger' ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'"
+                    x-text="'Note : ' + getStudentExerciseSubmission(currentExercise).note_suggeree + ' / 100'"></span>
+            </template>
+          </div>
+
+          <template x-if="getStudentExerciseSubmission(currentExercise)?.prof_message || getStudentExerciseSubmission(currentExercise)?.commentaire_prof">
+            <div class="p-3.5 rounded-2xl bg-white/90 border border-slate-200/80 text-xs sm:text-sm text-slate-900 space-y-1">
+              <div class="text-[11px] font-black uppercase tracking-wider text-slate-500">💬 Commentaire du professeur :</div>
+              <p class="font-bold leading-relaxed whitespace-pre-line" x-text="getStudentExerciseSubmission(currentExercise).prof_message || getStudentExerciseSubmission(currentExercise).commentaire_prof"></p>
+            </div>
+          </template>
+
+          <p x-show="getStudentExerciseStatus(currentExercise) === 'a_corriger'" class="text-xs font-bold text-rose-800">
+            👉 Modifie ton travail ou ton lien ci-dessous, puis clique sur « 🔄 Renvoyer mon document corrigé ».
+          </p>
+        </div>
+      </template>
 
       <!-- ========================================== -->
       <!-- 0. LECTEUR DE QUIZ INTERACTIF MULTI-COURS   -->
@@ -4007,12 +4048,12 @@
           <div class="lg:col-span-5 space-y-6">
             
             <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-5">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <h4 class="font-black text-slate-900 text-base">Soumettre mon travail</h4>
                 <span 
-                  :class="officeSubmissionStatus === 'pending' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'"
+                  :class="getStudentExerciseStatus(currentExercise) === 'a_corriger' ? 'bg-rose-100 text-rose-800 border border-rose-300' : (getStudentExerciseStatus(currentExercise) === 'valide' ? 'bg-emerald-100 text-emerald-800' : ((officeSubmissionStatus === 'pending' || getStudentExerciseStatus(currentExercise) === 'pending') ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'))"
                   class="text-xs font-extrabold px-2.5 py-1 rounded-full">
-                  <span x-text="officeSubmissionStatus === 'pending' ? '⏳ En attente' : '📝 Prêt à soumettre'"></span>
+                  <span x-text="getStudentExerciseStatus(currentExercise) === 'a_corriger' ? '⚠️ À corriger' : (getStudentExerciseStatus(currentExercise) === 'valide' ? '✅ Validé' : ((officeSubmissionStatus === 'pending' || getStudentExerciseStatus(currentExercise) === 'pending') ? '⏳ En attente' : '📝 Prêt à soumettre'))"></span>
                 </span>
               </div>
 
@@ -4063,8 +4104,9 @@
                 id="office-submit-btn"
                 @click="soumettreOfficeDevoir()"
                 :disabled="officeSubmitting"
-                class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs transition shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
-                <span x-show="!officeSubmitting">🚀 Soumettre mon document</span>
+                :class="getStudentExerciseStatus(currentExercise) === 'a_corriger' ? 'from-rose-600 to-orange-600 hover:from-rose-700 hover:to-orange-700' : 'from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700'"
+                class="w-full min-h-[46px] py-3 rounded-2xl bg-gradient-to-r text-white font-extrabold text-xs transition shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 touch-manipulation">
+                <span x-show="!officeSubmitting" x-text="getStudentExerciseStatus(currentExercise) === 'a_corriger' ? '🔄 Renvoyer mon document corrigé' : '🚀 Soumettre mon document'"></span>
                 <span x-show="officeSubmitting">Enregistrement en cours...</span>
               </button>
 

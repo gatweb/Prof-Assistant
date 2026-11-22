@@ -411,6 +411,29 @@ export function subscribeToStudentOwnProgression(classeId, email, uid, onUpdate)
   }
 }
 
+// 5d. Écoute temps réel des soumissions de l'élève connecté (pour afficher immédiatement les commentaires et notes du professeur)
+export function subscribeToStudentOwnSubmissions(email, uid, onUpdate) {
+  try {
+    const normalizedEmail = (email || '').toLowerCase().trim();
+    const q = normalizedEmail
+      ? query(collection(db, "submissions"), where("email_eleve", "==", normalizedEmail))
+      : (uid ? query(collection(db, "submissions"), where("uid_eleve", "==", uid)) : null);
+    if (!q) return () => {};
+    return onSnapshot(q, (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      list.sort((a, b) => {
+        const ta = a.date_correction?.seconds || a.date_soumission?.seconds || (Date.parse(a.date_soumission || '') / 1000) || 0;
+        const tb = b.date_correction?.seconds || b.date_soumission?.seconds || (Date.parse(b.date_soumission || '') / 1000) || 0;
+        return tb - ta;
+      });
+      onUpdate(list);
+    }, () => {});
+  } catch (_) {
+    return () => {};
+  }
+}
+
 // 5b. Chargement de la progression réelle d'un élève depuis Firestore (avec détection prioritaire de sa vraie classe dans 'users')
 export async function chargerProgressionEleveReelle(classeId, email, uid) {
   try {

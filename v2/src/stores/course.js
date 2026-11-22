@@ -763,7 +763,27 @@ export function createCourseStore() {
     },
 
     /**
-     * Statut de réalisation d'un exercice par l'élève connecté ('valide' | 'pending' | null)
+     * Retourne la dernière soumission enregistrée par l'élève pour un exercice donné
+     */
+    getStudentExerciseSubmission(ex) {
+      if (!ex) return null;
+      const subs = this.studentSubmissionsHistory || [];
+      const matching = subs.filter(s =>
+        (s.id_exercice && s.id_exercice === ex.id) ||
+        (s.exercice_id && s.exercice_id === ex.id) ||
+        (s.titre_exercice && ex.titre && s.titre_exercice.toLowerCase() === ex.titre.toLowerCase())
+      );
+      if (!matching.length) return null;
+      matching.sort((a, b) => {
+        const ta = a.date_correction?.seconds || a.date_soumission?.seconds || (Date.parse(a.date_soumission || '') / 1000) || 0;
+        const tb = b.date_correction?.seconds || b.date_soumission?.seconds || (Date.parse(b.date_soumission || '') / 1000) || 0;
+        return tb - ta;
+      });
+      return matching[0];
+    },
+
+    /**
+     * Statut de réalisation d'un exercice par l'élève connecté ('valide' | 'a_corriger' | 'pending' | null)
      */
     getStudentExerciseStatus(ex) {
       if (!ex) return null;
@@ -773,13 +793,11 @@ export function createCourseStore() {
       if (Array.isArray(this.manualCompletedExercises) && this.manualCompletedExercises.includes(ex.id)) {
         return 'valide';
       }
-      const subs = this.studentSubmissionsHistory || [];
-      const found = subs.find(s =>
-        (s.id_exercice && s.id_exercice === ex.id) ||
-        (s.exercice_id && s.exercice_id === ex.id) ||
-        (s.titre_exercice && ex.titre && s.titre_exercice.toLowerCase() === ex.titre.toLowerCase())
-      );
+      const found = this.getStudentExerciseSubmission(ex);
       if (found) {
+        if (found.status === 'a_corriger') {
+          return 'a_corriger';
+        }
         if (found.status === 'valide' || found.status === 'validee' || found.status === 'publie' || found.type === 'quizz') {
           return 'valide';
         }
@@ -962,12 +980,22 @@ export function createCourseStore() {
         };
         this.updateCodingPreview();
       } else if (this.currentCourse?.workspaceType === 'office') {
-        this.officeDocUrl = '';
-        this.officeNotes = '';
+        const prevSub = this.getStudentExerciseSubmission(ex);
+        const rawCode = String(prevSub?.code_eleve || '');
+        const lienMatch = rawCode.match(/LIEN\s*:\s*([^\n]*)/i);
+        const notesMatch = rawCode.match(/NOTES\s*:\s*([\s\S]*)/i);
+        this.officeDocUrl = lienMatch ? lienMatch[1].trim() : '';
+        this.officeNotes = notesMatch ? notesMatch[1].trim() : '';
+        this.officeSubmissionStatus = this.getStudentExerciseStatus(ex) || 'idle';
         this.officeMemoSlide = 1;
       } else if (this.currentCourse?.workspaceType === 'creative') {
-        this.creativeProjectUrl = '';
-        this.creativeNotes = '';
+        const prevSub = this.getStudentExerciseSubmission(ex);
+        const rawCode = String(prevSub?.code_eleve || '');
+        const lienMatch = rawCode.match(/LIEN\s*:\s*([^\n]*)/i);
+        const notesMatch = rawCode.match(/NOTES\s*:\s*([\s\S]*)/i);
+        this.creativeProjectUrl = lienMatch ? lienMatch[1].trim() : '';
+        this.creativeNotes = notesMatch ? notesMatch[1].trim() : '';
+        this.creativeStatus = this.getStudentExerciseStatus(ex) || 'idle';
       }
     },
 
