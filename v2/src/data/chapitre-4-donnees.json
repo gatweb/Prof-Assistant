@@ -4,7 +4,16 @@
   "titre": "Informations et Données",
   "tome": "Tome 1b",
   "pages": "73 - 126",
-  "introduction": "Maîtrise le vocabulaire matériel et logiciel (Hardware, Software, RAM, ROM), reconnais les extensions de fichiers et les logiciels associés, comprends les réseaux (routeur, IP, Wi-Fi, Ethernet), calcule les tailles de fichiers (o, Ko, Mo, Go, To) et organise une arborescence claire.",
+  "introduction": "Maîtrise le matériel et les logiciels (Hardware, Software, RAM, ROM), reconnais les extensions et leurs logiciels, comprends les réseaux de la maison connectée, calcule les tailles (o → To, clé USB, ZIP) et organise une arborescence claire.",
+  "support_cours": {
+    "slides": [
+      { "titre": "1. Hardware, Software & Mémoires (p. 74)", "contenu": "• Hardware = partie physique (écran, clavier, processeur, disque dur, clé USB).\n• Software = programmes et logiciels (Windows, Chrome, Word, Scratch).\n• RAM (mémoire vive) = temporaire, s'efface quand on éteint le PC !\n• ROM = démarrage permanent ; SSD/Disque dur = stockage interne ; Clé USB = stockage externe." },
+      { "titre": "2. Extensions, Favoris & Logiciels (p. 80-89)", "contenu": "• .docx / .odt → Traitement de texte (Word, Docs, Writer)\n• .xlsx / .ods → Tableur (Excel, Sheets, Calc)\n• .pdf → Document figé (Adobe Reader, navigateur)\n• .jpg / .png → Image (Photos, GIMP) | .mp3 → Audio | .mp4 → Vidéo (VLC)\n• .zip / .rar → Archive compressée (« valise sous vide » !)\n• Favori (signet) : Ctrl + D (ou Cmd + D)." },
+      { "titre": "3. Réseau & Maison connectée (p. 90-97)", "contenu": "• Routeur (box) : dirige les données entre le réseau local et Internet.\n• Adresse IP : numéro unique d'un appareil sur le réseau (ex. 192.168.0.12).\n• Ethernet = câble rapide et stable | Wi-Fi = sans fil maison | Bluetooth = courte portée (écouteurs) | 4G/5G = réseau mobile." },
+      { "titre": "4. Tailles des fichiers & Compression ZIP (p. 98-103)", "contenu": "• Ordre croissant : o < Ko < Mo < Go < To (facteur × 1 024 ≈ × 1 000).\n• Exemple du livre : Disque 1 To (1 000 Go) avec 900 Go occupés → il reste 100 Go, donc impossible d'ajouter un dossier de 150 Go !\n• Compresser en .zip réduit la taille sans modifier le contenu." },
+      { "titre": "5. Enregistrer (Ctrl+S), Exporter (PDF) & Arborescence (p. 104-126)", "contenu": "• Enregistrer (Ctrl+S) : garder son fichier modifiable (.docx) dans son dossier (jamais tout en vrac sur le Bureau !).\n• Exporter en .pdf : créer une copie figée pour envoyer au prof ou imprimer avec mise en page garantie.\n• Nommage pro : numéros au début + underscores (_) sans espaces ni accents (ex. 04_documents_scolaires)." }
+    ]
+  },
   "je_decouvre": {
     "parties": [
       {
@@ -13,22 +22,10 @@
         "titre": "Vocabulaire du hardware et du software",
         "description": "Distinguer les composants physiques (Hardware) des programmes (Software), et comprendre les différents types de mémoire.",
         "concepts": [
-          {
-            "terme": "Hardware (Matériel)",
-            "definition": "Tout ce que l'on peut toucher physiquement : écran, clavier, souris, carte mère, processeur, disque dur, clé USB."
-          },
-          {
-            "terme": "Software (Logiciel)",
-            "definition": "Ensemble des programmes et applications qui donnent des instructions au matériel : Windows, macOS, Word, Chrome, Scratch."
-          },
-          {
-            "terme": "Mémoire RAM (Mémoire vive)",
-            "definition": "Mémoire rapide et temporaire utilisée pendant que l'ordinateur est allumé. Elle s'efface dès qu'on éteint l'appareil !"
-          },
-          {
-            "terme": "Mémoire ROM & Stockage",
-            "definition": "La ROM contient les instructions permanentes de démarrage. Le disque dur / SSD (stockage interne) et la clé USB (stockage externe) conservent les fichiers même ordinateur éteint."
-          }
+          { "terme": "Hardware (Matériel)", "definition": "Tout ce que l'on peut toucher physiquement : écran, clavier, souris, carte mère, processeur, disque dur, clé USB." },
+          { "terme": "Software (Logiciel)", "definition": "Ensemble des programmes et applications qui donnent des instructions au matériel : Windows, macOS, Word, Chrome, Scratch." },
+          { "terme": "Mémoire RAM (Mémoire vive)", "definition": "Mémoire rapide et temporaire utilisée pendant que l'ordinateur est allumé. Elle s'efface dès qu'on éteint l'appareil !" },
+          { "terme": "Mémoire ROM & Stockage", "definition": "La ROM contient les instructions permanentes de démarrage. Le disque dur / SSD (stockage interne) et la clé USB (stockage externe) conservent les fichiers même ordinateur éteint." }
         ]
       },
       {
@@ -37,16 +34,16 @@
         "titre": "Extensions, favoris et plateformes",
         "description": "Lire l'extension d'un fichier pour connaître son type et gagner du temps avec les favoris.",
         "extensions": [
-          { "ext": ".docx / .odt", "type": "Document texte", "logiciel": "Microsoft Word / LibreOffice Writer" },
-          { "ext": ".xlsx / .ods", "type": "Tableur / Calculs", "logiciel": "Microsoft Excel / LibreOffice Calc" },
+          { "ext": ".docx / .odt", "type": "Document texte", "logiciel": "Microsoft Word / Google Docs / LibreOffice Writer" },
+          { "ext": ".xlsx / .ods", "type": "Tableur / Calculs", "logiciel": "Microsoft Excel / Google Sheets / LibreOffice Calc" },
           { "ext": ".pdf", "type": "Document figé (lecture/impression)", "logiciel": "Adobe Reader / Navigateur web" },
           { "ext": ".jpg / .png", "type": "Image / Photo", "logiciel": "Photos / Aperçu / GIMP" },
           { "ext": ".mp3 / .wav", "type": "Fichier audio / Musique", "logiciel": "Lecteur multimédia / VLC" },
           { "ext": ".mp4", "type": "Fichier vidéo", "logiciel": "VLC Media Player" },
-          { "ext": ".zip", "type": "Archive compressée (plusieurs fichiers)", "logiciel": "Explorateur Windows / 7-Zip" }
+          { "ext": ".zip / .rar", "type": "Archive compressée (« valise sous vide »)", "logiciel": "Explorateur Windows / 7-Zip" }
         ],
         "astuces": [
-          "Favori (Signet) : enregistrer l'adresse d'un site utile avec Ctrl + D (Windows/Linux) ou Cmd + D (Mac).",
+          "Favori (Signet) : enregistrer l'adresse d'un site utile avec Ctrl + D (Windows/Linux/Chromebook) ou Cmd + D (Mac).",
           "Plateforme en ligne : service accessible par navigateur pour consulter ou partager des médias (YouTube, Spotify, Smartschool, Google Classroom)."
         ]
       },
@@ -65,27 +62,31 @@
       {
         "id": "ch4-p4",
         "numero": 4,
-        "titre": "Vocabulaire du réseau",
-        "description": "Comprendre comment les appareils communiquent entre eux et avec Internet.",
+        "titre": "Vocabulaire du réseau & Maison connectée",
+        "description": "Comprendre comment les appareils communiquent entre eux et avec Internet (p. 90-97).",
         "concepts": [
-          { "terme": "Réseau local", "definition": "Ensemble d'appareils reliés entre eux dans un même lieu (maison, école) pour partager des données ou une imprimante." },
-          { "terme": "Routeur (Box)", "definition": "Appareil qui dirige les données entre les appareils du réseau local et Internet." },
+          { "terme": "Réseau local vs Internet", "definition": "Le réseau local relie tes appareils dans un même lieu (maison, école). Internet est le gigantesque réseau mondial qui relie tous ces réseaux entre eux." },
+          { "terme": "Routeur (Box)", "definition": "Appareil (souvent dans le salon ou le bureau) qui dirige les données entre les appareils du réseau local et Internet." },
           { "terme": "Adresse IP", "definition": "Numéro d'identification unique attribué à chaque appareil sur un réseau (exemple : 192.168.0.12)." },
-          { "terme": "Ethernet vs Wi-Fi vs Bluetooth", "definition": "Ethernet = câble réseau (rapide et stable). Wi-Fi = sans fil pour Internet à moyenne portée. Bluetooth = sans fil à courte portée (écouteurs, souris)." }
+          { "terme": "Ethernet, Wi-Fi, Bluetooth & 4G/5G", "definition": "Ethernet = câble réseau (débit stable). Wi-Fi = sans fil maison (caméra, PC, TV). Bluetooth = courte portée (écouteurs, souris). 4G/5G = mobilité à l'extérieur." }
         ]
       },
       {
         "id": "ch4-p5",
         "numero": 5,
-        "titre": "Tailles et formats des fichiers",
-        "description": "Comparer et convertir les unités de stockage numérique : octet, Ko, Mo, Go, To.",
+        "titre": "Tailles des fichiers & Compression ZIP",
+        "description": "Comparer et convertir les unités de stockage numérique (o, Ko, Mo, Go, To) et comprendre la compression ZIP (p. 98-103).",
         "unites": [
           { "unite": "o (Octet)", "equivalence": "Unité de base (1 caractère ≈ 1 octet)", "ordre": 1 },
-          { "unite": "Ko (Kilooctet)", "equivalence": "1 Ko = 1 024 octets (≈ 1 000 octets) — Un petit document texte", "ordre": 2 },
-          { "unite": "Mo (Mégaoctet)", "equivalence": "1 Mo = 1 024 Ko — Une photo ou chanson MP3 (~3-5 Mo)", "ordre": 3 },
-          { "unite": "Go (Gigaoctet)", "equivalence": "1 Go = 1 024 Mo — Un film HD ou une clé USB", "ordre": 4 },
-          { "unite": "To (Téraoctet)", "equivalence": "1 To = 1 024 Go — Un disque dur complet", "ordre": 5 }
-        ]
+          { "unite": "Ko (Kilooctet)", "equivalence": "1 Ko = 1 024 octets (≈ 1 000 o) — Petit texte", "ordre": 2 },
+          { "unite": "Mo (Mégaoctet)", "equivalence": "1 Mo = 1 024 Ko — Photo ou MP3 (~3-5 Mo)", "ordre": 3 },
+          { "unite": "Go (Gigaoctet)", "equivalence": "1 Go = 1 024 Mo — Film HD ou clé USB", "ordre": 4 },
+          { "unite": "To (Téraoctet)", "equivalence": "1 To = 1 024 Go — Disque dur complet", "ordre": 5 }
+        ],
+        "encadre_zip": {
+          "titre": "💡 Le savais-tu ? Compresser un fichier (.zip / .rar)",
+          "texte": "Compresser un dossier réduit sa taille sans rien perdre, comme ranger des vêtements dans une valise sous vide ! Clic droit → « Compresser vers un fichier ZIP » (Windows) ou « Compresser » (Mac)."
+        }
       }
     ]
   },
@@ -120,4 +121,3 @@
     }
   }
 }
-

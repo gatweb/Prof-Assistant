@@ -5,7 +5,7 @@ Un texte bien rédigé mais mal présenté perd immédiatement sa crédibilité.
 ![Mise en page Google Docs : marges, image et tableau](/img/bureautique-3e/bur-m2-mep.jpg)
 
 ---
-
+ 
 ## 🧭 1. Anatomie de Google Docs & Configuration de la Page
 
 Avant même de taper la première ligne d'un rapport, d'une lettre ou d'un travail scolaire, vérifie **la géométrie de ta feuille** via le menu **Fichier > Configuration de la page** :

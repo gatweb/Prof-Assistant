@@ -238,6 +238,76 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch3",
+      "numero": 3,
+      "titre": "Intelligence Artificielle*",
+      "tome": "1b",
+      "pages": "9-72 (PDF 11-74)",
+      "couleur": "indigo",
+      "competences": {
+        "je_decouvre": [
+          { "id": "NUM-3.D1", "code": "NUM-3.D1", "intitule": "Je distingue l'IA de l'IA générative.", "nouveau_mars_2026": true },
+          { "id": "NUM-3.D2", "code": "NUM-3.D2", "intitule": "J'explique le fonctionnement de base de l'intelligence artificielle et du Machine Learning.", "nouveau_mars_2026": true },
+          { "id": "NUM-3.D3", "code": "NUM-3.D3", "intitule": "J'explique les limites de l'utilisation de l'IA : biais, hallucinations, stéréotypes, impact écologique.", "nouveau_mars_2026": true },
+          { "id": "NUM-3.D4", "code": "NUM-3.D4", "intitule": "Je comprends et je décris les notions d'usage transparent et éthique de l'IA.", "nouveau_mars_2026": true }
+        ],
+        "je_pratique": [
+          { "id": "NUM-3.P1", "code": "NUM-3.P1", "intitule": "Je formule et j'affine des requêtes (prompts) en 5 étapes pour interagir avec un système d'IA générative.", "nouveau_mars_2026": true }
+        ],
+        "je_maitrise": [
+          { "id": "NUM-3.M1", "code": "NUM-3.M1", "intitule": "Je m'interroge sur la pertinence d'utiliser l'IA dans différents contextes : créativité, résolution de problème, collaboration.", "nouveau_mars_2026": true },
+          { "id": "NUM-3.M2", "code": "NUM-3.M2", "intitule": "Je choisis, pour un besoin donné, un outil d'IA pertinent et je justifie ce choix en tenant compte de ses impacts.", "nouveau_mars_2026": true }
+        ]
+      }
+    },
+    {
+      "id": "ch4",
+      "numero": 4,
+      "titre": "Informations et Données",
+      "tome": "1b",
+      "pages": "73-126 (PDF 75-128)",
+      "couleur": "cyan",
+      "competences": {
+        "je_decouvre": [
+          { "id": "NUM-4.D1", "code": "NUM-4.D1", "intitule": "Je distingue le hardware du software, la mémoire vive (RAM) de la mémoire morte (ROM) et le stockage interne du stockage externe." },
+          { "id": "NUM-4.D2", "code": "NUM-4.D2", "intitule": "J'utilise correctement, en contexte, les termes : périphérique, extension, favori (du navigateur web) et *plateforme." },
+          { "id": "NUM-4.D3", "code": "NUM-4.D3", "intitule": "J'utilise correctement, en contexte, les termes : connexion, routeur, réseau, adresse IP, serveur, web, Internet." },
+          { "id": "NUM-4.D4", "code": "NUM-4.D4", "intitule": "J'associe différents types de fichiers à un logiciel adapté." },
+          { "id": "NUM-4.D5", "code": "NUM-4.D5", "intitule": "*Je définis le rapport de grandeur (× 1 000 / 1 024) entre les préfixes (Ko, Mo, Go, To) de l'octet et je les ordonne.", "nouveau_mars_2026": true }
+        ],
+        "je_pratique": [
+          { "id": "NUM-4.P1", "code": "NUM-4.P1", "intitule": "J'enregistre et j'exporte un document dans un format adapté (ex. .docx vs .pdf) au logiciel ou destinataire." }
+        ],
+        "je_maitrise": [
+          { "id": "NUM-4.M1", "code": "NUM-4.M1", "intitule": "J'organise mes données numériques de façon structurée (arborescence, nommage propre) dans un espace de stockage adapté." }
+        ]
+      }
+    },
+    {
+      "id": "ch5",
+      "numero": 5,
+      "titre": "Création de Contenus",
+      "tome": "1b",
+      "pages": "127-172 (PDF 129-174)",
+      "couleur": "lime",
+      "competences": {
+        "je_decouvre": [
+          { "id": "NUM-5.D1", "code": "NUM-5.D1", "intitule": "J'utilise adéquatement les termes et commandes du traitement de texte (marge, en-tête, pied de page, saut de page, liste à puces, note de bas de page)." },
+          { "id": "NUM-5.D2", "code": "NUM-5.D2", "intitule": "J'explique le concept de variable (par opposition à une constante)." },
+          { "id": "NUM-5.D3", "code": "NUM-5.D3", "intitule": "*Je classe certains usages du numérique selon leur impact écologique.", "nouveau_mars_2026": true },
+          { "id": "NUM-5.D4", "code": "NUM-5.D4", "intitule": "*J'explique ce que sont les Fake News (mésinformation vs désinformation), leurs enjeux et des moyens pour les repérer.", "nouveau_mars_2026": true }
+        ],
+        "je_pratique": [
+          { "id": "NUM-5.P1", "code": "NUM-5.P1", "intitule": "Je mets en forme et en page un document structuré (page de garde, marges, en-tête/pied, saut de page, puces, tableau, image)." },
+          { "id": "NUM-5.P2", "code": "NUM-5.P2", "intitule": "Je lis, verbalise et écris un algorithme et un logigramme intégrant condition, boucle et variable." }
+        ],
+        "je_maitrise": [
+          { "id": "NUM-5.M1", "code": "NUM-5.M1", "intitule": "Je crée et j'enrichis un contenu numérique complet (*y compris avec une IA) de manière soignée." },
+          { "id": "NUM-5.M2", "code": "NUM-5.M2", "intitule": "Je traduis un logigramme intégrant boucle, condition et variable en langage de programmation (Scratch), je le teste et je le corrige." }
+        ]
+      }
     }
   ]
 }

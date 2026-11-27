@@ -8,15 +8,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>body{font-family:Plus Jakarta Sans,sans-serif}</style>
-  <script type="module" crossorigin src="/assets/index-CXIyjEhb.js"></script>
+  <script type="module" crossorigin src="/assets/index-ycH9KE7r.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-alpine-BZYLEBjp.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-firestore-CKUWukRL.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-D51vzIgr.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-markdown-Of0D6mTi.js">
-  <link rel="modulepreload" crossorigin href="/assets/workspace-teacher-DMQg9CxZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/workspace-teacher-BeE9cGin.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-katex-CjWbGmc8.js">
-  <link rel="modulepreload" crossorigin href="/assets/data-fmttn-C7HWonvu.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-uvn5xPD2.css">
+  <link rel="modulepreload" crossorigin href="/assets/data-fmttn-DTH_37MH.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BOS3-hoQ.css">
 </head>
 <body class="h-full flex flex-col bg-slate-50 text-slate-800" x-data="profAssistantApp()">
 
@@ -446,28 +446,89 @@
              x-text="getFmttnModuleIntro()"></p>
         </div>
 
-        <!-- Onglets du module FMTTN actif (Tactiles tablette & Chromebook) -->
+        <!-- Onglets du module FMTTN actif + Bouton Mode Projection Tableau -->
         <template x-if="activeTab !== 'prof'">
-          <nav class="flex bg-slate-800/90 p-1.5 rounded-2xl border border-slate-700/60 self-start md:self-auto gap-1.5 shrink-0">
+          <div class="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
             <button
-              @click="selectFmttnModule(selectedModuleId, 'cours')"
-              :class="activeTab !== 'pratique' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
-              class="min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer touch-manipulation">
-              <span>📖</span>
-              <span>1. Leçon &amp; Théorie</span>
+              type="button"
+              x-show="getCurrentModuleSlides().length > 0"
+              @click="openPresentationMode()"
+              class="min-h-[42px] px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition flex items-center gap-1.5 cursor-pointer touch-manipulation shadow-sm"
+              title="Afficher le support de cours en plein écran pour projeter au tableau ou réviser">
+              <span>📽️</span>
+              <span>Projeter le cours</span>
             </button>
-            <button
-              @click="ouvrirAtelierFmttn()"
-              :class="activeTab === 'pratique' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
-              class="min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer touch-manipulation">
-              <span>🎯</span>
-              <span>2. Atelier &amp; Pratique</span>
-              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-black/25 text-white"
-                    x-text="getCurrentFmttnModuleMissions().filter(m => m.status === 'valide').length + '/' + getCurrentFmttnModuleMissions().length"></span>
-            </button>
-          </nav>
+            <nav class="flex bg-slate-800/90 p-1.5 rounded-2xl border border-slate-700/60 gap-1.5">
+              <button
+                @click="selectFmttnModule(selectedModuleId, 'cours')"
+                :class="activeTab !== 'pratique' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
+                class="min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer touch-manipulation">
+                <span>📖</span>
+                <span>1. Leçon &amp; Théorie</span>
+              </button>
+              <button
+                @click="ouvrirAtelierFmttn()"
+                :class="activeTab === 'pratique' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'"
+                class="min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer touch-manipulation">
+                <span>🎯</span>
+                <span>2. Atelier &amp; Pratique</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-black/25 text-white"
+                      x-text="getCurrentFmttnModuleMissions().filter(m => m.status === 'valide').length + '/' + getCurrentFmttnModuleMissions().length"></span>
+              </button>
+            </nav>
+          </div>
         </template>
       </div>
+    </div>
+  </div>
+
+  <!-- 📽️ MODALE PLEIN ÉCRAN : SUPPORT DE COURS PROJETABLE AU TABLEAU (PROF & RÉVISION) -->
+  <div
+    x-show="presentationOpen"
+    @keydown.escape.window="if(presentationOpen) presentationOpen = false"
+    @keydown.arrow-right.window="if(presentationOpen) nextSlide()"
+    @keydown.arrow-left.window="if(presentationOpen) prevSlide()"
+    x-cloak
+    class="fixed inset-0 z-[100] bg-slate-950/98 text-white flex flex-col justify-between p-6 sm:p-10"
+    role="dialog" aria-modal="true" aria-label="Mode projection tableau">
+    <div class="flex items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl" x-text="getFmttnModuleIcon()"></span>
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">📽️ Support de cours projetable • Manuel @lt_X</span>
+          <h3 class="text-lg sm:text-2xl font-black" x-text="getFmttnModuleTitle()"></h3>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800 text-slate-200 text-xs sm:text-sm font-black"
+              x-text="'Diapo ' + (activeSlideIndex + 1) + ' / ' + Math.max(1, getCurrentModuleSlides().length)"></span>
+        <button type="button"
+          @click="lireTexteVocal((getCurrentSlide()?.titre || '') + '. ' + (getCurrentSlide()?.contenu || ''))"
+          class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold cursor-pointer">🔊 Lire</button>
+        <button type="button" @click="presentationOpen = false"
+          class="min-h-[42px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-black cursor-pointer">✕ Fermer</button>
+      </div>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center py-6 overflow-y-auto">
+      <div class="max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-6">
+        <h4 class="text-2xl sm:text-4xl font-black text-amber-300 leading-tight" x-text="getCurrentSlide()?.titre"></h4>
+        <div class="text-base sm:text-2xl text-slate-100 leading-relaxed whitespace-pre-line font-medium" x-text="getCurrentSlide()?.contenu"></div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 border-t border-slate-800 pt-4">
+      <button type="button" @click="prevSlide()"
+        class="min-h-[48px] px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm sm:text-base cursor-pointer">← Diapo précédente</button>
+      <div class="hidden sm:flex items-center gap-2">
+        <template x-for="(sl, sIdx) in getCurrentModuleSlides()" :key="sIdx">
+          <button type="button" @click="activeSlideIndex = sIdx"
+            :class="activeSlideIndex === sIdx ? 'w-8 bg-amber-400' : 'w-3 bg-slate-700 hover:bg-slate-500'"
+            class="h-3 rounded-full transition-all cursor-pointer" :aria-label="'Diapo ' + (sIdx + 1)"></button>
+        </template>
+      </div>
+      <button type="button" @click="nextSlide()"
+        class="min-h-[48px] px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base cursor-pointer">Diapo suivante ➔</button>
     </div>
   </div>
 
@@ -3090,6 +3151,46 @@
             </div>
           </section>
         </div>
+
+        <!-- IA vs Humain, Idées Métiers & Compétences Ch. 3 (Manuel @lt_X p. 9 & 56) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-3">
+            <h4 class="font-black text-base text-slate-900">✨ L'IA et la créativité : qui fait quoi ? (p. 56)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+                <span class="font-black text-xs text-emerald-900">🤖 L'IA peut aider à :</span>
+                <ul class="space-y-1 text-xs text-slate-700 list-disc pl-4">
+                  <template x-for="pt in (chapter3.je_maitrise?.creativite_comparatif?.ia_aide || [])" :key="pt"><li x-text="pt"></li></template>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+                <span class="font-black text-xs text-rose-900">🧠 L'humain reste essentiel :</span>
+                <ul class="space-y-1 text-xs text-slate-700 list-disc pl-4">
+                  <template x-for="pt in (chapter3.je_maitrise?.creativite_comparatif?.humain_essentiel || [])" :key="pt"><li x-text="pt"></li></template>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <section class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-3">
+            <h4 class="font-black text-base text-slate-900">💼 Idées Métiers &amp; Compétences NUM-3</h4>
+            <div class="space-y-2">
+              <template x-for="m in (chapter3.je_maitrise?.idees_metiers || [])" :key="m.type">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                  <strong class="text-slate-900" x-text="m.type + ' : '"></strong>
+                  <span class="text-slate-600" x-text="m.detail"></span>
+                </div>
+              </template>
+            </div>
+            <details class="pt-1">
+              <summary class="text-xs font-extrabold text-indigo-700 cursor-pointer">📋 Voir les 7 compétences officielles du Chapitre 3 (p. 9)</summary>
+              <ul class="mt-2 space-y-1 text-[11px] text-slate-700 list-disc pl-4">
+                <template x-for="c in getCompetencesForChapterId('ch3')" :key="c.code">
+                  <li><strong x-text="c.code + ' : '"></strong><span x-text="c.intitule"></span></li>
+                </template>
+              </ul>
+            </details>
+          </section>
+        </div>
       </div>
 
       <!-- 2. ATELIER & PRATIQUE CH. 3 -->
@@ -3253,6 +3354,37 @@
                   <div>📁 <span class="font-bold text-slate-700">04_Archives_et_donnees</span></div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Encadré Compression ZIP + Barre visuelle Disque dur 1 To (p. 100) + Compétences NUM-4 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+              <h5 class="font-black text-sm text-amber-950">💡 Le savais-tu ? Compresser un fichier (.zip)</h5>
+              <p class="text-xs text-slate-700 leading-relaxed">Compresser un dossier réduit sa taille sans rien perdre, comme ranger ses vêtements dans une valise sous vide ! Clic droit → « Compresser vers un fichier ZIP ».</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-xs font-black text-slate-800">
+                <span>💽 Exemple du livre (p. 100) : Disque dur 1 To</span>
+                <span class="text-rose-700">900 Go occupés • 100 Go libres</span>
+              </div>
+              <div class="w-full h-5 rounded-full overflow-hidden flex border border-slate-300 bg-white">
+                <div class="bg-emerald-400 h-full" style="width:10%" title="Photos 100 Go"></div>
+                <div class="bg-sky-400 h-full" style="width:30%" title="Vidéos 300 Go"></div>
+                <div class="bg-amber-400 h-full" style="width:20%" title="Jeux 200 Go"></div>
+                <div class="bg-rose-400 h-full" style="width:10%" title="École 100 Go"></div>
+                <div class="bg-purple-400 h-full" style="width:10%" title="Musique 100 Go"></div>
+                <div class="bg-orange-400 h-full" style="width:10%" title="Téléphone 100 Go"></div>
+              </div>
+              <p class="text-[11px] text-slate-600">Noé ne peut donc <strong>pas</strong> ajouter un dossier vidéo de 150 Go (il ne reste que 100 Go !).</p>
+              <details>
+                <summary class="text-xs font-extrabold text-cyan-700 cursor-pointer">📋 Voir les compétences officielles du Chapitre 4 (p. 73)</summary>
+                <ul class="mt-2 space-y-1 text-[11px] text-slate-700 list-disc pl-4">
+                  <template x-for="c in getCompetencesForChapterId('ch4')" :key="c.code">
+                    <li><strong x-text="c.code + ' : '"></strong><span x-text="c.intitule"></span></li>
+                  </template>
+                </ul>
+              </details>
             </div>
           </div>
         </section>
@@ -3446,6 +3578,32 @@
                   <div class="ml-4 px-3 py-1 rounded-md bg-blue-500">tourner ↻ de <span class="px-1 rounded bg-white text-blue-700">120</span> degrés</div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Checklist 5 questions Fake News + Outils belges (p. 142-144) + Compétences NUM-5 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+              <h5 class="font-black text-sm text-amber-950">🔎 Checklist en 5 questions pour démasquer une Fake News (p. 144)</h5>
+              <ul class="space-y-1 text-xs text-slate-700">
+                <template x-for="q5 in (chapter5.je_decouvre?.parties?.[2]?.fake_news?.checklist_5_questions || [])" :key="q5">
+                  <li class="font-semibold" x-text="q5"></li>
+                </template>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+              <h5 class="font-black text-sm text-emerald-950">🛠️ Outils de vérification &amp; Métiers (p. 142-144)</h5>
+              <ul class="space-y-1 text-xs text-slate-700 list-disc pl-4">
+                <template x-for="ot in (chapter5.je_decouvre?.parties?.[2]?.fake_news?.outils_verif || [])" :key="ot"><li x-text="ot"></li></template>
+              </ul>
+              <details class="pt-1">
+                <summary class="text-xs font-extrabold text-lime-800 cursor-pointer">📋 Voir les compétences officielles du Chapitre 5 (p. 127)</summary>
+                <ul class="mt-2 space-y-1 text-[11px] text-slate-700 list-disc pl-4">
+                  <template x-for="c in getCompetencesForChapterId('ch5')" :key="c.code">
+                    <li><strong x-text="c.code + ' : '"></strong><span x-text="c.intitule"></span></li>
+                  </template>
+                </ul>
+              </details>
             </div>
           </div>
         </section>

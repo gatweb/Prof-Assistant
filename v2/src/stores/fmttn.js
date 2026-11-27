@@ -186,6 +186,7 @@ export function createFmttnStore() {
     },
 
     activeSlideIndex: 0,
+    presentationOpen: false,
     notebooklmUrl: 'https://notebooklm.google.com',
 
     activeSubthemeKey: 'reseaux',
@@ -1021,8 +1022,8 @@ export function createFmttnStore() {
             id: 'ch3-quizz-ia',
             moduleId: 'ch3-ia',
             num: 1,
-            titre: 'Quizz @lt_X : Intelligence Artificielle, Limites & Éthique (6 questions)',
-            shortTitle: 'Quizz Chapitre 3 (IA)',
+            titre: 'Quizz @lt_X : Intelligence Artificielle, Limites & Éthique (15 questions)',
+            shortTitle: 'Quizz Ch. 3 (15 Q)',
             isQuizz: true,
             status: (this.tome1bQuiz?.ch3?.completed || this.isRewardedKey('quiz:tome1b-ch3')) ? 'valide' : null
           },
@@ -1044,8 +1045,8 @@ export function createFmttnStore() {
             id: 'ch4-quizz-donnees',
             moduleId: 'ch4-donnees',
             num: 1,
-            titre: 'Quizz @lt_X : Hardware, Extensions, Réseau & Tailles de fichiers (6 questions)',
-            shortTitle: 'Quizz Chapitre 4 (Données)',
+            titre: 'Quizz @lt_X : Hardware, Extensions, Réseau & Tailles de fichiers (15 questions)',
+            shortTitle: 'Quizz Ch. 4 (15 Q)',
             isQuizz: true,
             status: (this.tome1bQuiz?.ch4?.completed || this.isRewardedKey('quiz:tome1b-ch4')) ? 'valide' : null
           },
@@ -1067,8 +1068,8 @@ export function createFmttnStore() {
             id: 'ch5-quizz-creation',
             moduleId: 'ch5-creation',
             num: 1,
-            titre: 'Quizz @lt_X : Traitement de texte, Variables, Fake News & Logigramme (6 questions)',
-            shortTitle: 'Quizz Chapitre 5 (Création)',
+            titre: 'Quizz @lt_X : Traitement de texte, Variables, Fake News & Logigramme (15 questions)',
+            shortTitle: 'Quizz Ch. 5 (15 Q)',
             isQuizz: true,
             status: (this.tome1bQuiz?.ch5?.completed || this.isRewardedKey('quiz:tome1b-ch5')) ? 'valide' : null
           },
@@ -1775,12 +1776,36 @@ export function createFmttnStore() {
       this.syncCurrentStudentProgress();
     },
 
+    openPresentationMode() {
+      this.activeSlideIndex = 0;
+      this.presentationOpen = true;
+    },
+
+    getCompetencesForChapterId(chId) {
+      const ch = (competencesData.chapitres || []).find(c => c.id === chId);
+      if (!ch || !ch.competences) return [];
+      return [
+        ...(ch.competences.je_decouvre || []),
+        ...(ch.competences.je_pratique || []),
+        ...(ch.competences.je_maitrise || [])
+      ];
+    },
+
     getCurrentModuleSlides() {
       if (this.selectedModuleId === 'module-0') {
         return this.module0?.support_cours?.slides || [];
       }
       if (this.selectedModuleId === 'ch2-securite') {
         return this.chapter2?.support_cours?.slides || [];
+      }
+      if (this.selectedModuleId === 'ch3-ia') {
+        return this.chapter3?.support_cours?.slides || [];
+      }
+      if (this.selectedModuleId === 'ch4-donnees') {
+        return this.chapter4?.support_cours?.slides || [];
+      }
+      if (this.selectedModuleId === 'ch5-creation') {
+        return this.chapter5?.support_cours?.slides || [];
       }
       return this.chapter?.support_cours?.slides || [];
     },

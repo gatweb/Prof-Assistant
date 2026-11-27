@@ -4,14 +4,23 @@
   "titre": "Création de Contenus",
   "tome": "Tome 1b",
   "pages": "127 - 172",
-  "introduction": "Maîtrise le vocabulaire et la mise en page du traitement de texte, comprends le concept de variable, agis face à l'impact écologique du numérique et aux Fake News (mésinformation vs désinformation), et apprends à lire et concevoir un algorithme puis un logigramme.",
+  "introduction": "Maîtrise le traitement de texte, comprends les variables, agis pour la planète et repère les Fake News grâce aux outils belges (RTBFake, TinEye, AFP Factuel), puis conçois des algorithmes, logigrammes et programmes Scratch.",
+  "support_cours": {
+    "slides": [
+      { "titre": "1. Vocabulaire du traitement de texte (p. 128-131)", "contenu": "• Marge : espace vide autour du texte sur les 4 bords.\n• En-tête & Pied de page : zones répétées sur chaque page (titre, nom, n° de page).\n• Saut de page : démarrer proprement sur une nouvelle page (jamais 20× Entrée !).\n• Liste à puces & Note de bas de page (explication/source reliée par un numéro)." },
+      { "titre": "2. Variable vs Constante (p. 132-135)", "contenu": "Une VARIABLE est une information (boîte nommée) dont la valeur change selon la situation :\n• Jeu de société : score (variable) vs règles du jeu (constante).\n• Bus : nb passagers & durée (variables) vs n° de ligne (constante).\n• Météo : température & pluie (variables).\n• Supermarché : nb articles & prix total (variables) vs enseigne (constante)." },
+      { "titre": "3. Empreinte écologique du numérique (p. 136-139)", "contenu": "• 3 à 4 % des gaz à effet de serre mondiaux (= aviation civile).\n• Jusqu'à 80 % de l'empreinte d'un smartphone = sa FABRICATION (~80 kg CO2e) → le garder 3 à 4 ans ou plus !\n• En Belgique : ~350 kg CO2e/personne/an.\n• Streaming : 6 à 57 g CO2e/h • E-mail : ~2,5 g CO2e (préférer un lien à une grosse pièce jointe + supprimer ses vieux mails)." },
+      { "titre": "4. Fake News : Mésinformation vs Désinformation (p. 140-146)", "contenu": "• Mésinformation : fausse info partagée de BONNE FOI (sans vouloir tromper).\n• Désinformation : fausse info créée/diffusée VOLONTAIREMENT pour tromper ou nuire.\n• 5 questions réflexes : Source ? Date ? Médias sérieux ? Ton alarmant/URGENT ? URL fiable ?\n• Outils belges : RTBFake (rtbf.be), AFP Factuel, TinEye (image inversée)." },
+      { "titre": "5. Algorithme, Logigramme & Scratch (p. 152-172)", "contenu": "• Algorithme = recette ordonnée d'étapes en français/schéma.\n• Programme = algorithme traduit en code (Scratch, Python, MakeCode).\n• Logigramme : Ovale = Début/Fin • Rectangle arrondi = Action • Losange = Condition (Oui/Non) • Flèche de retour = Boucle.\n• Scratch : Carré = répéter 4× (100 pas, 90°) • Triangle équilatéral = répéter 3× (100 pas, 120°)." }
+    ]
+  },
   "je_decouvre": {
     "parties": [
       {
         "id": "ch5-p1",
         "numero": 1,
         "titre": "Vocabulaire et commandes du traitement de texte",
-        "description": "Identifier les outils essentiels pour structurer et présenter proprement un document numérique.",
+        "description": "Identifier les outils essentiels pour structurer et présenter proprement un document numérique (p. 128-131).",
         "commandes": [
           { "nom": "La marge", "role": "Espace vide situé autour du texte sur les quatre bords de la page." },
           { "nom": "L'en-tête et le pied de page", "role": "Zones répétées en haut et en bas de chaque page (titre du document, nom, numéro de page)." },
@@ -24,12 +33,12 @@
         "id": "ch5-p2",
         "numero": 2,
         "titre": "Le concept de variable",
-        "description": "Reconnaître ce qui peut changer (variable) et ce qui reste fixe (constante) dans une situation ou un programme.",
+        "description": "Reconnaître ce qui peut changer (variable) et ce qui reste fixe (constante) dans une situation ou un programme (p. 132-135).",
         "definition": "Une variable est une information (une « boîte » nommée) dont la valeur peut changer selon la situation ou au fil d'un programme.",
         "exemples": [
           { "situation": "Jeu de société", "variables": "Le score de chaque joueur", "constantes": "Les règles du jeu, le nom du jeu" },
           { "situation": "Trajet en bus", "variables": "Le nombre de passagers, la durée du trajet", "constantes": "Le numéro de la ligne, la couleur du bus" },
-          { "situation": "Météo du matin", "variables": "La température, la quantité de pluie", "constantes": "La position du soleil" },
+          { "situation": "Météo du matin", "variables": "La température, la quantité de pluie, la saison", "constantes": "La position du soleil" },
           { "situation": "Courses au supermarché", "variables": "Le nombre d'articles, le prix total", "constantes": "L'enseigne du magasin, la monnaie (€)" }
         ]
       },
@@ -37,23 +46,39 @@
         "id": "ch5-p3",
         "numero": 3,
         "titre": "Culture numérique* : Écologie & Fake News",
-        "description": "Mesurer l'empreinte carbone de nos usages numériques et distinguer mésinformation et désinformation.",
+        "description": "Mesurer l'empreinte carbone de nos usages numériques et vérifier les Fake News avec la checklist en 5 questions (p. 136-146).",
         "impact_ecologique": [
           "Le numérique représente 3 à 4 % des émissions mondiales de gaz à effet de serre (comparable à l'aviation civile).",
           "Jusqu'à 80 % de l'empreinte carbone d'un smartphone vient de sa fabrication (~80 kg de CO2e) : le garder 3 à 4 ans ou plus est le meilleur geste !",
           "En Belgique, l'empreinte numérique moyenne est d'environ 350 kg de CO2e par personne et par an.",
-          "Un e-mail avec pièce jointe lourde pollue bien plus qu'un simple lien ; supprimer ses vieux e-mails inutiles réduit le stockage permanent sur les serveurs."
+          "Regarder une vidéo en streaming émet de 6 à 57 g de CO2e par heure ; un e-mail ≈ 2,5 g (mieux vaut un lien qu'une pièce jointe lourde, et supprimer ses vieux mails)."
         ],
         "fake_news": {
-          "mesinformation": "Information fausse partagée par quelqu'un qui croit sincèrement qu'elle est vraie (sans intention de nuire, ex. partager une fausse astuce santé lue sur un réseau).",
-          "desinformation": "Information fausse créée ou diffusée volontairement pour tromper, manipuler l'opinion ou nuire à quelqu'un (ex. montage photo pour diffamer)."
+          "mesinformation": "Information fausse partagée par quelqu'un qui croit sincèrement qu'elle est vraie (sans intention de nuire, ex. la grand-mère de Lina partageant une fausse astuce santé).",
+          "desinformation": "Information fausse créée ou diffusée volontairement pour tromper, manipuler l'opinion ou nuire (ex. montage photo politique ou faux post alarmiste).",
+          "checklist_5_questions": [
+            "1. D'où vient l'info ? (auteur ou compte inconnu ?)",
+            "2. La date est-elle indiquée ?",
+            "3. Un média sérieux confirme-t-il l'information ?",
+            "4. Le ton est-il exagéré ou urgent (« URGENT ! », MAJUSCULES) ?",
+            "5. L'URL ou le compte est-il officiel et fiable ?"
+          ],
+          "outils_verif": [
+            "TinEye (tineye.com) — recherche d'image inversée",
+            "AFP Factuel (factuel.afp.com) — vérification de faits",
+            "RTBFake (rtbf.be) — cellule de fact-checking belge"
+          ],
+          "metiers": [
+            "Journaliste « fact-checker » : vérifie les sources et démêle le vrai du faux.",
+            "Modérateur·rice de contenus : repère les fausses infos, le harcèlement et contenus dangereux."
+          ]
         }
       }
     ]
   },
   "je_pratique": {
     "algorithme_logigramme": {
-      "definition_algo": "Un algorithme est une suite ordonnée et finie d'étapes précises pour résoudre un problème (comme une recette de cuisine).",
+      "definition_algo": "Un algorithme est une suite ordonnée et finie d'étapes précises pour résoudre un problème (comme une recette de crêpes).",
       "definition_programme": "Un programme est la traduction d'un algorithme dans un langage compris par l'ordinateur (Scratch, Python, MakeCode).",
       "symboles_logigramme": [
         { "forme": "Ovale", "signification": "Début ou Fin de l'algorithme" },
@@ -67,7 +92,7 @@
     "mission_omega": {
       "titre": "Mission Oméga : Création d'un document & Programmation Scratch",
       "document_etapes": [
-        "1. Page de garde avec titre percutant, image pertinente, nom, prénom, classe et date.",
+        "1. Page de garde avec titre percutant (« Cyberdépendance : stop ! »), image pertinente, nom, prénom, classe et date.",
         "2. Structure en 3 parties avec titres clairs et liste à puces.",
         "3. Mise en page soignée : marges, en-tête/pied de page, sauts de page et export en PDF."
       ],
@@ -78,4 +103,3 @@
     }
   }
 }
-

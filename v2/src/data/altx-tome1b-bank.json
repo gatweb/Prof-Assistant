@@ -79,6 +79,123 @@
       "explanation": "Générer de nombreuses images ou vidéos demande énormément plus de calculs (et donc d'électricité et d'eau de refroidissement) qu'un court texte."
     },
     {
+      "id": "t1b_ch3_q7",
+      "chapter": "ch3",
+      "question": "En quelle année et lors de quel événement le terme « Intelligence Artificielle » est-il officiellement né ?",
+      "options": [
+        "En 2022 avec le lancement de ChatGPT",
+        "En 1956 lors de la conférence de Dartmouth",
+        "En 1998 lors de la création de Google",
+        "En 2007 lors de la sortie du premier smartphone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alan Turing propose son test dès 1950 et le terme « Intelligence Artificielle » naît officiellement à la conférence de Dartmouth en 1956."
+    },
+    {
+      "id": "t1b_ch3_q8",
+      "chapter": "ch3",
+      "question": "Dans l'exemple du livre (p. 22), une IA répond que Tim Berners-Lee a inventé Internet dans un garage à Londres avec un brevet. Pourquoi est-ce piège ?",
+      "options": [
+        "Parce que Tim Berners-Lee n'a jamais existé",
+        "Parce que l'IA mélange du vrai et du faux : il a inventé le Web (pas Internet), au CERN (pas dans un garage) et sans brevet",
+        "Parce que c'est une faute d'orthographe",
+        "Parce qu'il l'a inventé en 2020"
+      ],
+      "correctIndex": 1,
+      "explanation": "Les hallucinations sont dangereuses car l'IA mélange souvent des faits réels (Tim Berners-Lee, 1989) avec des détails inventés."
+    },
+    {
+      "id": "t1b_ch3_q9",
+      "chapter": "ch3",
+      "question": "Pourquoi une IA de recrutement entraînée sur d'anciens CV (cas Amazon) peut-elle être injuste ?",
+      "options": [
+        "Parce qu'elle n'a plus de batterie",
+        "Parce qu'elle reproduit et amplifie les biais présents dans les données d'entraînement",
+        "Parce qu'elle préfère les fichiers .mp3",
+        "Parce qu'elle ne sait pas lire le format PDF"
+      ],
+      "correctIndex": 1,
+      "explanation": "Si les données historiques contiennent des discriminations ou des clichés, l'IA apprend ces biais et les reproduit automatiquement."
+    },
+    {
+      "id": "t1b_ch3_q10",
+      "chapter": "ch3",
+      "question": "Quel risque existe en cas d'erreur d'un système de reconnaissance faciale utilisé par la police ?",
+      "options": [
+        "L'appareil photo se verrouille",
+        "Accuser à tort une personne innocente : il faut toujours vérifier avec d'autres preuves humaines",
+        "Le Wifi de l'école se coupe",
+        "Aucun risque, la reconnaissance faciale est fiable à 100 %"
+      ],
+      "correctIndex": 1,
+      "explanation": "Une erreur de reconnaissance faciale peut conduire à accuser un innocent : une décision importante nécessite toujours un contrôle humain."
+    },
+    {
+      "id": "t1b_ch3_q11",
+      "chapter": "ch3",
+      "question": "Dans une création artistique ou un texte personnel, pour quoi l'HUMAIN reste-t-il essentiel face à l'IA ?",
+      "options": [
+        "Générer 20 variantes en 3 secondes",
+        "Exprimer des émotions personnelles vécues, donner un sens profond et une touche personnelle unique",
+        "Traduire mot à mot un dictionnaire",
+        "Compter les octets d'un fichier"
+      ],
+      "correctIndex": 1,
+      "explanation": "Selon le tableau du livre (p. 56), l'IA aide à trouver des idées vite, mais seul l'humain apporte émotions vécues, sens profond et singularité."
+    },
+    {
+      "id": "t1b_ch3_q12",
+      "chapter": "ch3",
+      "question": "Comment l'IA transforme-t-elle des métiers comme médecin, enseignant ou architecte ?",
+      "options": [
+        "Ces métiers disparaissent totalement dès demain",
+        "L'IA devient un outil d'aide, tandis que l'humain garde le rôle de décideur et d'accompagnateur",
+        "Ces métiers n'utilisent jamais d'ordinateur",
+        "Seule l'IA a le droit de signer les décisions"
+      ],
+      "correctIndex": 1,
+      "explanation": "Les métiers répétitifs sont menacés, mais médecin, enseignant ou architecte évoluent avec l'IA comme assistant, l'humain restant maître."
+    },
+    {
+      "id": "t1b_ch3_q13",
+      "chapter": "ch3",
+      "question": "Un élève fait rédiger entièrement son exposé par une IA et le rend en disant que c'est lui qui l'a écrit. Quel engagement de la charte ne respecte-t-il pas ?",
+      "options": [
+        "L'engagement n°1 : Dire la vérité (usage transparent et honnête)",
+        "Le format de fichier PDF",
+        "Le câble Ethernet",
+        "La règle des marges"
+      ],
+      "correctIndex": 0,
+      "explanation": "Un usage transparent et éthique exige de ne pas faire passer le travail d'une IA pour le sien et de signaler l'aide utilisée."
+    },
+    {
+      "id": "t1b_ch3_q14",
+      "chapter": "ch3",
+      "question": "Quelle famille d'outils d'IA est adaptée pour composer une courte ambiance musicale libre de droits ?",
+      "options": [
+        "Un filtre anti-spam",
+        "Une IA de musique et son (comme Suno ou Udio)",
+        "Un tableur (.xlsx)",
+        "Un routeur Wi-Fi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Il existe 6 grandes familles d'outils d'IA : Texte, Image, Musique/Son, Vidéo, Code et IA expertes."
+    },
+    {
+      "id": "t1b_ch3_q15",
+      "chapter": "ch3",
+      "question": "Dans un prompt en 5 étapes, à quoi sert l'étape 5 « Ajustement » ?",
+      "options": [
+        "À éteindre l'ordinateur sans enregistrer",
+        "À relire la réponse de l'IA et affiner sa demande (vocabulaire plus simple, exemple concret) si le premier résultat n'est pas parfait",
+        "À copier-coller sans lire",
+        "À changer son adresse IP"
+      ],
+      "correctIndex": 1,
+      "explanation": "L'étape 5 consiste à évaluer le résultat obtenu et à dialoguer avec l'IA pour améliorer la précision ou le niveau de langue."
+    },
+    {
       "id": "t1b_ch4_q1",
       "chapter": "ch4",
       "question": "Quelle affirmation distingue correctement le Hardware du Software ?",
@@ -157,6 +274,123 @@
       "explanation": "Le routeur aiguille le trafic entre les appareils du réseau local (via IP locale) et Internet."
     },
     {
+      "id": "t1b_ch4_q7",
+      "chapter": "ch4",
+      "question": "Quel raccourci clavier permet d'ajouter rapidement un site utile aux Favoris (Signets) du navigateur ?",
+      "options": [
+        "Ctrl + S (ou Cmd + S)",
+        "Ctrl + D (ou Cmd + D)",
+        "Ctrl + P",
+        "Alt + F4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ctrl + D (Windows/Chromebook) ou Cmd + D (Mac) ajoute la page actuelle dans tes favoris pour la retrouver en 1 clic."
+    },
+    {
+      "id": "t1b_ch4_q8",
+      "chapter": "ch4",
+      "question": "Avec quel logiciel ouvre-t-on idéalement un fichier vidéo .mp4 ou audio .mp3 ?",
+      "options": [
+        "Microsoft Excel",
+        "VLC Media Player (ou un lecteur multimédia)",
+        "La calculatrice",
+        "Le bloc-notes texte"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chaque extension correspond à un type de logiciel : .mp4/.mp3 → VLC, .docx → Word/Docs, .xlsx → Excel/Sheets, .jpg → Photos."
+    },
+    {
+      "id": "t1b_ch4_q9",
+      "chapter": "ch4",
+      "question": "À quoi sert une adresse IP (comme 192.168.0.12) sur un réseau ?",
+      "options": [
+        "À mesurer la taille d'une photo en Mo",
+        "À identifier de façon unique chaque appareil connecté au réseau",
+        "À compresser un fichier en ZIP",
+        "À changer la couleur d'un dossier"
+      ],
+      "correctIndex": 1,
+      "explanation": "L'adresse IP fonctionne comme une adresse postale numérique permettant au routeur d'envoyer les données au bon appareil."
+    },
+    {
+      "id": "t1b_ch4_q10",
+      "chapter": "ch4",
+      "question": "Quelle connexion sans fil est la plus adaptée pour relier des écouteurs ou une souris à courte portée ?",
+      "options": [
+        "Un câble Ethernet",
+        "Le Bluetooth",
+        "La 5G",
+        "Un fichier PDF"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bluetooth = sans fil à courte portée (périphériques proches) ; Wi-Fi = réseau maison ; Ethernet = câble stable ; 4G/5G = mobilité."
+    },
+    {
+      "id": "t1b_ch4_q11",
+      "chapter": "ch4",
+      "question": "Pourquoi compresse-t-on un dossier de photos au format .zip (p. 100) ?",
+      "options": [
+        "Pour supprimer la moitié des photos",
+        "Pour réduire la taille du fichier (comme une valise sous vide) sans changer son contenu, afin de le stocker ou l'envoyer plus facilement",
+        "Pour le transformer en page web",
+        "Pour effacer la mémoire ROM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Un fichier .zip ou .rar compresse les données sans perte pour faciliter le stockage ou l'envoi."
+    },
+    {
+      "id": "t1b_ch4_q12",
+      "chapter": "ch4",
+      "question": "Un disque dur de 1 To (≈ 1 000 Go) contient déjà 900 Go de fichiers. Noé peut-il y ajouter un dossier « Projets vidéo » de 150 Go ?",
+      "options": [
+        "Oui, il restera encore 50 Go",
+        "Non, car il ne reste que 100 Go d'espace libre (1 000 − 900 = 100 Go < 150 Go)",
+        "Oui, car 150 Go vaut moins que 1 Mo",
+        "Non, car un disque dur ne peut pas contenir de vidéos"
+      ],
+      "correctIndex": 1,
+      "explanation": "Exercice du livre (p. 100) : sur 1 To (≈ 1 000 Go), 900 Go occupés laissent 100 Go libres, insuffisant pour 150 Go."
+    },
+    {
+      "id": "t1b_ch4_q13",
+      "chapter": "ch4",
+      "question": "Quelle différence existe-t-il entre le stockage interne et le stockage externe ?",
+      "options": [
+        "Le stockage interne (SSD/disque dur) est intégré dans l'appareil ; le stockage externe (clé USB, disque externe) se branche et se transporte",
+        "Le stockage externe s'efface dès qu'on éteint le PC",
+        "Le stockage interne est toujours un logiciel",
+        "Il n'y a aucune différence"
+      ],
+      "correctIndex": 0,
+      "explanation": "SSD/disque dur interne restent dans l'ordinateur, tandis qu'une clé USB ou un disque dur externe permettent de sauvegarder ou transporter ses fichiers."
+    },
+    {
+      "id": "t1b_ch4_q14",
+      "chapter": "ch4",
+      "question": "Quel raccourci clavier faut-il utiliser régulièrement pendant un travail pour ne pas perdre son texte en cas de coupure ?",
+      "options": [
+        "Ctrl + S (ou Cmd + S sur Mac)",
+        "Ctrl + X",
+        "Ctrl + Q",
+        "Échap"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ctrl + S (Save) sauvegarde instantanément le document modifié sur le disque de stockage."
+    },
+    {
+      "id": "t1b_ch4_q15",
+      "chapter": "ch4",
+      "question": "Quelle est la « règle d'or » d'enregistrement rappelée à la page 108 du manuel ?",
+      "options": [
+        "Enregistrer tous ses fichiers directement sur le Bureau pour les voir",
+        "Éviter d'enregistrer tous ses fichiers en vrac sur le Bureau et les classer dans une arborescence de dossiers claire",
+        "Ne jamais nommer ses fichiers",
+        "Utiliser uniquement des espaces dans les noms de fichiers"
+      ],
+      "correctIndex": 1,
+      "explanation": "Un Bureau encombré fait perdre du temps : chaque fichier doit aller dans son sous-dossier (ex. 04_documents)."
+    },
+    {
       "id": "t1b_ch5_q1",
       "chapter": "ch5",
       "question": "Dans un traitement de texte, quelle commande permet de démarrer proprement le texte suivant sur une nouvelle page ?",
@@ -233,7 +467,123 @@
       ],
       "correctIndex": 1,
       "explanation": "Un tour complet fait 360° : pour 3 côtés égaux, l'angle de rotation extérieur est 360° ÷ 3 = 120°."
+    },
+    {
+      "id": "t1b_ch5_q7",
+      "chapter": "ch5",
+      "question": "Dans un traitement de texte, à quoi sert une « note de bas de page » ?",
+      "options": [
+        "À afficher le titre principal en haut de la feuille",
+        "À ajouter une remarque ou une source en bas de page reliée au texte par un petit numéro",
+        "À supprimer les marges du document",
+        "À lancer un programme Scratch"
+      ],
+      "correctIndex": 1,
+      "explanation": "La note de bas de page complète ou cite une source précise sans alourdir le paragraphe principal."
+    },
+    {
+      "id": "t1b_ch5_q8",
+      "chapter": "ch5",
+      "question": "Quel est le poids approximatif du numérique dans les émissions mondiales de gaz à effet de serre (p. 136) ?",
+      "options": [
+        "0 % car Internet est immatériel",
+        "Entre 3 et 4 %, comparable à l'aviation civile mondiale",
+        "95 % des émissions mondiales",
+        "Uniquement la consommation des souris"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le numérique (appareils, réseaux, data centers) représente 3 à 4 % des GES mondiaux, et environ 350 kg de CO2e/an par habitant en Belgique."
+    },
+    {
+      "id": "t1b_ch5_q9",
+      "chapter": "ch5",
+      "question": "Quelqu'un crée et publie volontairement une fausse image d'une personnalité politique belge pour nuire à sa réputation (p. 140). C'est de la :",
+      "options": [
+        "Mésinformation",
+        "Désinformation",
+        "Compression ZIP",
+        "Note de bas de page"
+      ],
+      "correctIndex": 1,
+      "explanation": "Il y a intention délibérée de tromper et de nuire : c'est donc de la désinformation."
+    },
+    {
+      "id": "t1b_ch5_q10",
+      "chapter": "ch5",
+      "question": "Quel outil belge ou international vu dans le manuel (p. 144) permet de vérifier l'origine d'une image par recherche inversée ?",
+      "options": [
+        "TinEye (tineye.com)",
+        "Microsoft Word",
+        "VLC Media Player",
+        "La calculatrice"
+      ],
+      "correctIndex": 0,
+      "explanation": "Le manuel cite 3 outils clés : TinEye (image inversée), AFP Factuel (factuel.afp.com) et RTBFake (rtbf.be)."
+    },
+    {
+      "id": "t1b_ch5_q11",
+      "chapter": "ch5",
+      "question": "Un post sur un réseau social proclame en majuscules : « URGENT ! ÉCOLES FERMÉES 3 MOIS ! PARTAGE VITE ! » sans date ni source. Que dois-tu faire ?",
+      "options": [
+        "Le partager tout de suite à toute la classe pour les prévenir",
+        "Ne pas partager et vérifier sur un média sérieux / RTBFake car le ton alarmant et l'absence de date/source sont des signaux forts de Fake News",
+        "Supprimer ton compte Google",
+        "L'exporter en .mp3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Les Fake News jouent sur la peur et l'urgence pour pousser au partage sans vérifier."
+    },
+    {
+      "id": "t1b_ch5_q12",
+      "chapter": "ch5",
+      "question": "Quelle est la différence entre un algorithme et un programme (p. 152) ?",
+      "options": [
+        "L'algorithme est une suite d'étapes écrite en français ou schéma (recette) ; le programme est sa traduction en langage informatique (Scratch, Python) pour l'ordinateur",
+        "Un algorithme ne fonctionne que sur téléphone",
+        "Un programme ne contient jamais d'étapes",
+        "Ce sont deux synonymes pour un câble réseau"
+      ],
+      "correctIndex": 0,
+      "explanation": "On conçoit d'abord l'algorithme (en français ou en logigramme), puis on le code dans un langage de programmation."
+    },
+    {
+      "id": "t1b_ch5_q13",
+      "chapter": "ch5",
+      "question": "Dans un logigramme (ex. recette de crêpes p. 153), quelle forme utilise-t-on pour le DÉBUT et la FIN ?",
+      "options": [
+        "Un losange",
+        "Un ovale",
+        "Un triangle",
+        "Une étoile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ovale = Début / Fin ; Rectangle à coins arrondis = Action ; Losange = Décision/Condition ; Flèche de retour = Boucle."
+    },
+    {
+      "id": "t1b_ch5_q14",
+      "chapter": "ch5",
+      "question": "Dans Scratch, quelle forme obtient-on avec : « répéter 4 fois : avancer de 100 pas, tourner de 90 degrés » (p. 166) ?",
+      "options": [
+        "Un cercle",
+        "Un carré",
+        "Un triangle équilatéral",
+        "Une ligne droite"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 côtés égaux de 100 pas avec 4 angles droits de 90° (4 × 90° = 360°) tracent un carré."
+    },
+    {
+      "id": "t1b_ch5_q15",
+      "chapter": "ch5",
+      "question": "Pour envoyer un gros dossier scolaire par e-mail tout en limitant la pollution numérique (p. 136), quel est le meilleur réflexe ?",
+      "options": [
+        "Envoyer 10 fois la pièce jointe lourde en copie à toute l'école",
+        "Envoyer un lien de partage (ex. Google Drive) plutôt qu'une pièce jointe lourde, et supprimer ses vieux e-mails inutiles",
+        "Ne jamais répondre aux e-mails",
+        "Imprimer 50 exemplaires en couleur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Un lien évite de dupliquer des fichiers lourds sur les serveurs qui tournent 24h/24."
     }
   ]
 }
-

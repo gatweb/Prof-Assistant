@@ -55,15 +55,10 @@ export async function initStudentSession() {
   }
 }
 
-// 2. Connexion Universelle via Google (Élève & Enseignant)
+// 2. Connexion Universelle via Google (Élève & Enseignant — sans scopes sensibles Classroom/Drive pour éviter tout blocage OAuth Google)
 export async function loginUtilisateurGoogle() {
   try {
     const provider = new GoogleAuthProvider();
-    provider.addScope('https://www.googleapis.com/auth/classroom.courses.readonly');
-    provider.addScope('https://www.googleapis.com/auth/classroom.rosters.readonly');
-    provider.addScope('https://www.googleapis.com/auth/classroom.coursework.students');
-    provider.addScope('https://www.googleapis.com/auth/classroom.topics');
-    provider.addScope('https://www.googleapis.com/auth/drive.metadata.readonly');
     provider.setCustomParameters({ prompt: 'select_account' });
     const result = await signInWithPopup(auth, provider);
     const credential = GoogleAuthProvider.credentialFromResult(result);
@@ -77,15 +72,10 @@ export async function loginUtilisateurGoogle() {
   }
 }
 
-// 2b. Connexion Enseignant dédiée via Google (avec scopes Google Classroom inclus d'office)
+// 2b. Connexion Enseignant dédiée via Google (connexion légère ; les scopes Google Classroom sont demandés uniquement lors d'une synchro Classroom)
 export async function loginProfesseurGoogle() {
   try {
     const provider = new GoogleAuthProvider();
-    provider.addScope('https://www.googleapis.com/auth/classroom.courses.readonly');
-    provider.addScope('https://www.googleapis.com/auth/classroom.rosters.readonly');
-    provider.addScope('https://www.googleapis.com/auth/classroom.coursework.students');
-    provider.addScope('https://www.googleapis.com/auth/classroom.topics');
-    provider.addScope('https://www.googleapis.com/auth/drive.metadata.readonly');
     provider.setCustomParameters({ prompt: 'select_account' });
     const result = await signInWithPopup(auth, provider);
     const credential = GoogleAuthProvider.credentialFromResult(result);
