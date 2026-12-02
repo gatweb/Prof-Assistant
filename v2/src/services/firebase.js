@@ -26,15 +26,9 @@ import {
 } from "firebase/firestore";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { isTeacherEmailAllowed, getTeacherProfile, ALLOWED_TEACHERS } from "./teachers-config.js";
+import { BRAND } from "../config/brand.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCccJvi75RxyaiW4meP9yVz_--k4UUFaps",
-  authDomain: "profassistant-61fde.firebaseapp.com",
-  projectId: "profassistant-61fde",
-  storageBucket: "profassistant-61fde.firebasestorage.app",
-  messagingSenderId: "429919803539",
-  appId: "1:429919803539:web:6719e34300ce0ffadc5566"
-};
+const firebaseConfig = BRAND.firebaseConfig;
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);

@@ -15,6 +15,9 @@ build/
 .env
 .env.local
 .env.*.local
+v2/.env.profassistant
+v2/.env.formassist
+public-formassist/
 Ext/
 *serviceaccount*.json
 *profassistant-*.json

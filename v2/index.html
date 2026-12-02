@@ -23,51 +23,57 @@
       <div class="flex items-center gap-3">
         <div 
           @click="ouvrirHubCours()"
+          :class="brand.logoGradient"
           class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-black text-xl shadow-sm cursor-pointer hover:opacity-90 transition shrink-0" 
           role="button" tabindex="0" aria-label="Retour au hub « Mes cours »"
           @keydown.enter="ouvrirHubCours()" @keydown.space.prevent="ouvrirHubCours()"
-          title="Hub Mes Cours — ProfAssistant">
-          @
+          :title="brand.labels.coursesLabel + ' — ' + brand.appName">
+          <span x-text="brand.logoLetter">@</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-extrabold text-lg tracking-tight text-slate-900 cursor-pointer whitespace-nowrap" @click="ouvrirHubCours()">ProfAssistant</h1>
+            <h1 class="font-extrabold text-lg tracking-tight text-slate-900 cursor-pointer whitespace-nowrap" @click="ouvrirHubCours()" x-text="brand.appName">ProfAssistant</h1>
             <button
               type="button"
               @click="ouvrirHubCours()"
               :class="studentViewMode === 'hub' && activeTab !== 'prof' ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'"
               class="text-xs font-extrabold px-2.5 py-1 border rounded-xl transition cursor-pointer flex items-center gap-1.5 shrink-0">
               <span>🏠</span>
-              <span>Mes cours (<span x-text="getStudentYearLevel() === 'none' ? 'aucun accès' : getStudentYearLevel()"></span>)</span>
+              <span>
+                <span x-text="brand.labels.coursesLabel">Mes cours</span>
+                <template x-if="brand.features.schoolClasses">
+                  <span>(<span x-text="getStudentYearLevel() === 'none' ? 'aucun accès' : getStudentYearLevel()"></span>)</span>
+                </template>
+              </span>
             </button>
             <button
               type="button"
               x-show="activeTab !== 'prof'"
               @click="ouvrirModalCodeAccesCours()"
               class="text-xs font-extrabold px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-xl transition cursor-pointer hidden md:flex items-center gap-1 shrink-0"
-              title="Déverrouiller un cours avec un code donné par ton professeur">
+              :title="'Déverrouiller un accès avec un code (' + brand.labels.courseCodeLabel + ')'">
               <span>🔑</span>
-              <span>Code cours</span>
+              <span x-text="brand.labels.courseCodeLabel">Code cours</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Sélecteur de Mode (Élève vs Enseignant SeGEC) -->
+      <!-- Sélecteur de Mode (Élève/Apprenant vs Enseignant/Formateur) -->
       <div class="flex items-center gap-3">
         <div class="bg-slate-100 p-1 rounded-xl flex items-center gap-1 text-xs font-bold">
           <button 
             @click="activeTab = 'cours'"
             :class="activeTab !== 'prof' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
             class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer">
-            <span>🎒</span> <span class="hidden sm:inline">Élève</span>
+            <span>🎒</span> <span class="hidden sm:inline" x-text="brand.labels.student">Élève</span>
           </button>
           <button 
             @click="ouvrirEspaceProf()"
             :class="activeTab === 'prof' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
             class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer">
-            <span>✨</span> <span class="hidden sm:inline">Espace Prof</span>
-            <span x-show="teacherAuth.isTeacher" class="w-2 h-2 rounded-full bg-emerald-400 inline-block" title="Enseignant connecté"></span>
+            <span>✨</span> <span class="hidden sm:inline" x-text="brand.labels.teacherSpace">Espace Prof</span>
+            <span x-show="teacherAuth.isTeacher" class="w-2 h-2 rounded-full bg-emerald-400 inline-block" :title="brand.labels.teacher + ' connecté'"></span>
           </button>
         </div>
 
@@ -90,15 +96,16 @@
               <div class="text-[10px] text-slate-400 truncate max-w-[130px]" x-text="user.email || 'Mode invité'"></div>
             </div>
 
-            <!-- Sélecteur de classe élève -->
+            <!-- Sélecteur de classe élève (mode scolaire uniquement) -->
             <button 
+              x-show="brand.features.schoolClasses"
               @click="if (!officialClasseLocked) modalClassChoiceOpen = true"
               :disabled="officialClasseLocked"
               :class="officialClasseLocked ? 'cursor-default' : 'hover:bg-blue-100 cursor-pointer'"
               class="px-2 py-1 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg text-xs font-black transition flex items-center gap-1"
               :title="officialClasseLocked ? 'Classe attribuée par ton professeur' : (classroomDetectedClass ? 'Classe détectée automatiquement via Google Classroom' : 'Changer de classe')">
               <span x-show="classroomDetectedClass" class="text-[10px]" title="Détectée automatiquement via Google Classroom">✨</span>
-              <span x-text="'Classe ' + (user.classe || '1A')"></span>
+              <span x-text="brand.labels.classLabel + ' ' + (user.classe || '1A')"></span>
               <span class="text-[10px]">▾</span>
             </button>
 
@@ -112,8 +119,9 @@
               <span class="hidden lg:inline">Dys</span>
             </button>
 
-            <!-- Mascotte Évolutive & Compteur XP (Phase 12) -->
+            <!-- Mascotte Évolutive & Compteur XP (Phase 12 — mode scolaire) -->
             <button
+              x-show="brand.features.mascot"
               @click="skillTreeModalOpen = true"
               :class="getMascotStage().badgeClass"
               class="text-xs px-2.5 py-1 border font-black rounded-lg hidden md:flex items-center gap-1.5 cursor-pointer transition hover:scale-105"
@@ -150,7 +158,7 @@
             <div class="text-xs">
               <div class="font-bold text-slate-800" x-text="teacherAuth.profile?.nom || teacherAuth.user?.email">Professeur</div>
               <div class="text-indigo-600 font-semibold flex items-center gap-1">
-                <span>Enseignant validé</span>
+                <span x-text="brand.labels.teacherBadge">Enseignant validé</span>
                 <span>•</span>
                 <button @click="deconnexionUtilisateur()" class="text-rose-600 hover:underline font-bold cursor-pointer">Déconnexion</button>
               </div>

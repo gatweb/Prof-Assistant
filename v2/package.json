@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "dev:prof": "VITE_BRAND=profassistant vite",
+    "dev:form": "VITE_BRAND=formassist vite --mode formassist",
+    "build": "VITE_BRAND=profassistant vite build",
+    "build:prof": "VITE_BRAND=profassistant vite build",
+    "build:form": "VITE_BRAND=formassist vite build --mode formassist",
     "preview": "vite preview"
   },
   "devDependencies": {

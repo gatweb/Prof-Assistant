@@ -1,5 +1,6 @@
 import { collection, doc, getDoc, getDocs, query, where } from "firebase/firestore";
 import { db, getFirestoreCoursesList, getCourseModulesFromFirestore, saveCourseStudioBundle } from "./firebase.js";
+import { BRAND } from "../config/brand.js";
 
 /**
  * FMTTN 1re — Cours officiel SeGEC / @lt_X intégré par défaut dans la V2
@@ -598,16 +599,6 @@ export class CourseManagerV2 {
    */
   async loadCoursesCatalogue(includeDrafts = false) {
     try {
-      let localCourses = [];
-      try {
-        const res = await fetch("/cours/manifest.json");
-        if (res.ok) {
-          localCourses = await res.json();
-        }
-      } catch (err) {
-        console.warn("[CourseManagerV2] Erreur lecture manifest.json :", err);
-      }
-
       const firestoreCourses = await getFirestoreCoursesList(includeDrafts);
       const fsMap = new Map();
       firestoreCourses.forEach(fc => {
@@ -620,42 +611,64 @@ export class CourseManagerV2 {
         });
       });
 
-      // Normalisation des cours statiques (utilisés en secours si absents de Firestore)
-      const normalizedLocal = localCourses.map(c => {
-        if (fsMap.has(c.id)) {
-          const fsCourse = fsMap.get(c.id);
-          fsMap.delete(c.id);
-          return fsCourse;
+      let allCourses = [];
+
+      if (BRAND.features.fmttn) {
+        // Mode scolaire (ProfAssistant) : fusionne manifest.json + FMTTN + pilotes + Firestore
+        let localCourses = [];
+        try {
+          const res = await fetch("/cours/manifest.json");
+          if (res.ok) {
+            localCourses = await res.json();
+          }
+        } catch (err) {
+          console.warn("[CourseManagerV2] Erreur lecture manifest.json :", err);
         }
-        return {
-          ...c,
-          folder: c.folder || c.id,
-          workspaceType: this.normalizeWorkspaceType(c),
-          chapters: c.chapters || [],
-          source: 'static'
-        };
-      });
 
-      const customFirestoreCourses = Array.from(fsMap.values()).filter(c => c.id !== "fmttn-1re");
-      const fmttnCourse = fsMap.get("fmttn-1re") || FMTTN_COURSE_DEF;
+        // Normalisation des cours statiques (utilisés en secours si absents de Firestore)
+        const normalizedLocal = localCourses.map(c => {
+          if (fsMap.has(c.id)) {
+            const fsCourse = fsMap.get(c.id);
+            fsMap.delete(c.id);
+            return fsCourse;
+          }
+          return {
+            ...c,
+            folder: c.folder || c.id,
+            workspaceType: this.normalizeWorkspaceType(c),
+            chapters: c.chapters || [],
+            source: 'static'
+          };
+        });
 
-      const allCourses = [
-        fmttnCourse,
-        ...normalizedLocal.filter(c => c.id !== "fmttn-1re"),
-        ...customFirestoreCourses,
-        ...MULTI_SUBJECT_PILOT_COURSES.filter(pc => !fsMap.has(pc.id) && !normalizedLocal.some(nl => nl.id === pc.id))
-      ].map(c => ({
+        const customFirestoreCourses = Array.from(fsMap.values()).filter(c => c.id !== "fmttn-1re");
+        const fmttnCourse = fsMap.get("fmttn-1re") || FMTTN_COURSE_DEF;
+        const pilotCourses = BRAND.features.schoolPilotCourses
+          ? MULTI_SUBJECT_PILOT_COURSES.filter(pc => !fsMap.has(pc.id) && !normalizedLocal.some(nl => nl.id === pc.id))
+          : [];
+
+        allCourses = [
+          fmttnCourse,
+          ...normalizedLocal.filter(c => c.id !== "fmttn-1re"),
+          ...customFirestoreCourses,
+          ...pilotCourses
+        ];
+      } else {
+        // Mode professionnel (FormAssist) : STRICTEMENT Firestore, aucun cours scolaire ni @lt_X
+        allCourses = Array.from(fsMap.values()).filter(c => c.id !== "fmttn-1re");
+      }
+
+      this.courses = allCourses.map(c => ({
         ...c,
         targetYear: this.inferCourseTargetYear(c),
         accessCode: this.inferCourseAccessCode(c)
       }));
-      this.courses = allCourses;
 
       const savedCourseId = localStorage.getItem(this.storageKey);
       if (savedCourseId) {
-        this.activeCourse = this.courses.find(c => c.id === savedCourseId) || this.courses[0];
+        this.activeCourse = this.courses.find(c => c.id === savedCourseId) || this.courses[0] || null;
       } else {
-        this.activeCourse = this.courses[0];
+        this.activeCourse = this.courses[0] || null;
       }
 
       if (this.activeCourse?.chapters?.length) {
@@ -665,8 +678,13 @@ export class CourseManagerV2 {
       return this.courses;
     } catch (e) {
       console.error("[CourseManagerV2] Erreur chargement catalogue :", e);
-      this.courses = [FMTTN_COURSE_DEF];
-      this.activeCourse = FMTTN_COURSE_DEF;
+      if (BRAND.features.fmttn) {
+        this.courses = [FMTTN_COURSE_DEF];
+        this.activeCourse = FMTTN_COURSE_DEF;
+      } else {
+        this.courses = [];
+        this.activeCourse = null;
+      }
       return this.courses;
     }
   }

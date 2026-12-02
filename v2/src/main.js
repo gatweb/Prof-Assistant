@@ -12,10 +12,12 @@ import { createStudentExperienceStore } from './stores/studentExperience.js';
 import { createMultiSubjectsStore } from './stores/multiSubjects.js';
 import { createUiStore } from './stores/ui.js';
 import { createTypingStore } from './stores/typing.js';
+import { BRAND } from './config/brand.js';
 
 window.Alpine = Alpine;
 
 Alpine.data('profAssistantApp', () => ({
+  brand: BRAND,
   ...createAuthStore(),
   ...createCourseStore(),
   ...createFmttnStore(),
@@ -30,7 +32,8 @@ Alpine.data('profAssistantApp', () => ({
   ...createTypingStore(),
 
   async init() {
-    console.log('ProfAssistant V3 initialisé — Architecture modulaire (Phase 12).');
+    document.title = BRAND.pageTitle;
+    console.log(`${BRAND.appName} V3 initialisé — Architecture modulaire (marque: ${BRAND.id}).`);
 
     // 0. Initialisation du confort élève (Mode Dyslexie, Mascotte)
     this.initStudentExperience();
