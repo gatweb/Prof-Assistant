@@ -167,8 +167,8 @@ export function createFmttnStore() {
     chapter3: chapter3Data,
     chapter4: chapter4Data,
     chapter5: chapter5Data,
-    competences: competencesData.chapitres[0].competences,
-    competencesCh2: competencesData.chapitres[1]?.competences,
+    competences: competencesData.chapitres?.[0]?.competences || {},
+    competencesCh2: competencesData.chapitres?.[1]?.competences || {},
     altxBank: altxBank,
     altxTome1b: altxTome1bBank,
     escapeGame: escapeGameData,
@@ -1522,7 +1522,7 @@ export function createFmttnStore() {
     },
 
     getActiveSubtheme() {
-      return this.altxBank.comm[this.activeSubthemeKey] || this.altxBank.comm.reseaux;
+      return this.altxBank?.comm?.[this.activeSubthemeKey] || this.altxBank?.comm?.reseaux || { questions: [], lecon: '' };
     },
 
     getFormattedActiveLecon() {
@@ -1660,7 +1660,7 @@ export function createFmttnStore() {
     },
 
     getActiveSubthemeSecu() {
-      return this.altxBank.secu[this.activeSubthemeKeySecu] || this.altxBank.secu.profil;
+      return this.altxBank?.secu?.[this.activeSubthemeKeySecu] || this.altxBank?.secu?.profil || { questions: [], lecon: '' };
     },
 
     getFormattedActiveLeconSecu() {

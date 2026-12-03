@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "profassistant-61fde"
+    "default": "profassistant-61fde",
+    "form": "formassist-pro"
   }
 }
