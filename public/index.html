@@ -272,8 +272,8 @@
         🎓
       </div>
 
-      <h2 class="text-2xl font-black text-slate-900 tracking-tight">Bienvenue sur ProfAssistant</h2>
-      <p class="text-xs sm:text-sm text-slate-500 mt-2 mb-6 leading-relaxed">
+      <h2 class="text-2xl font-black text-slate-900 tracking-tight">Bienvenue sur <span x-text="brand.appName">ProfAssistant</span></h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-2 mb-6 leading-relaxed" x-text="brand.features.schoolClasses ? 'Connectez-vous avec votre compte d\'école pour accéder à vos cours, retrouver vos devoirs et suivre votre progression.' : 'Connectez-vous pour accéder à vos formations, réaliser vos ateliers pratiques et suivre votre progression.'">
         Connectez-vous avec votre compte d'école pour accéder à vos cours, retrouver vos devoirs et suivre votre progression.
       </p>
 
@@ -297,7 +297,7 @@
       </button>
 
       <!-- Infos d'aide -->
-      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col gap-2 text-center">
+      <div x-show="brand.features.classroom" class="mt-6 pt-5 border-t border-slate-100 flex flex-col gap-2 text-center">
         <p class="text-[11px] text-slate-400">
           💡 Compatible avec les comptes Google Workspace for Education et adresses scolaires (<span class="font-semibold text-slate-600">@ecole.be</span>).
         </p>

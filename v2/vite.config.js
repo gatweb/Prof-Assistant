@@ -14,7 +14,36 @@ function stripSchoolDataForFormAssist() {
     },
     load(id) {
       if (id.startsWith(virtualPrefix)) {
-        return 'export default { titre: "", sections: [], quiz: [], competences: [], chapitres: [], themes: [], missions: [], stages: [], chapters: [], modules: [] };';
+        const emptyDossier = { id: '', titre: '', icone: '', guide: '', morse: [], associations: [], app_options: [] };
+        const stub = {
+          titre: '',
+          introduction: '',
+          contexte: '',
+          sections: [],
+          quiz: [],
+          competences: [],
+          chapitres: [],
+          themes: [],
+          missions: [],
+          stages: [],
+          chapters: [],
+          modules: [],
+          support_cours: { notebooklm_url: '' },
+          parties: [{}, {}, {}, { etapes_deconnexion: [] }],
+          dossiers: [emptyDossier, emptyDossier, emptyDossier, emptyDossier, emptyDossier],
+          je_decouvre: { parties: [] },
+          je_pratique: {
+            methode_prompt: { etapes: [] },
+            bonnes_pratiques: [],
+            algorithme_logigramme: { definition_algo: '', definition_programme: '', symboles_logigramme: [] }
+          },
+          je_maitrise: {
+            types_outils_ia: [],
+            creativite_comparatif: { ia_aide: [], humain_essentiel: [] },
+            idees_metiers: []
+          }
+        };
+        return `export default ${JSON.stringify(stub)};`;
       }
       return null;
     }
