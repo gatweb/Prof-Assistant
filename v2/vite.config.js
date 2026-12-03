@@ -50,6 +50,30 @@ function stripSchoolDataForFormAssist() {
   };
 }
 
+function brandHtmlForFormAssist() {
+  return {
+    name: 'brand-html-for-formassist',
+    transformIndexHtml(html) {
+      return html
+        .replace(
+          '<title>ProfAssistant FMTTN - 1re Secondaire</title>',
+          '<title>FormAssist — Plateforme de Formation Professionnelle</title>'
+        )
+        .replace(
+          'from-blue-600 to-indigo-500 flex items-center justify-center',
+          'from-emerald-600 to-teal-600 flex items-center justify-center'
+        )
+        .replace('<span x-text="brand.logoLetter">@</span>', '<span x-text="brand.logoLetter">F</span>')
+        .replace('>ProfAssistant</h1>', '>FormAssist</h1>')
+        .replace('>ProfAssistant</span>', '>FormAssist</span>')
+        .replace('>Mes cours</span>', '>Mes formations</span>')
+        .replace('>Code cours</span>', '>Code d\'accès</span>')
+        .replace('>Élève</span>', '>Apprenant</span>')
+        .replace('>Espace Prof</span>', '>Espace Formateur</span>');
+    }
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const isFormAssist = process.env.VITE_BRAND === 'formassist' || mode === 'formassist';
 
@@ -57,7 +81,7 @@ export default defineConfig(({ mode }) => {
     base: '/',
     plugins: [
       tailwindcss(),
-      ...(isFormAssist ? [stripSchoolDataForFormAssist()] : []),
+      ...(isFormAssist ? [stripSchoolDataForFormAssist(), brandHtmlForFormAssist()] : []),
     ],
     build: {
       outDir: isFormAssist ? '../public-formassist' : '../public',
