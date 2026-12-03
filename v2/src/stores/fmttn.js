@@ -1531,7 +1531,7 @@ export function createFmttnStore() {
 
     getCurrentBankQuestion() {
       const st = this.getActiveSubtheme();
-      return st.questions[this.bankQuestionIndex] || st.questions[0];
+      return st.questions[this.bankQuestionIndex] || st.questions[0] || { choices: [], corrige_enseignant: '', question: '' };
     },
 
     selectBankChoice(choice) {
@@ -1669,7 +1669,7 @@ export function createFmttnStore() {
 
     getCurrentBankQuestionSecu() {
       const st = this.getActiveSubthemeSecu();
-      return st.questions[this.bankQuestionIndexSecu] || st.questions[0];
+      return st.questions[this.bankQuestionIndexSecu] || st.questions[0] || { choices: [], corrige_enseignant: '', question: '' };
     },
 
     selectBankChoiceSecu(choice) {
