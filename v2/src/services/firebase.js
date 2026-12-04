@@ -4,6 +4,10 @@ import {
   GoogleAuthProvider, 
   signInWithPopup, 
   signInAnonymously,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail,
   signOut, 
   onAuthStateChanged 
 } from "firebase/auth";
@@ -36,6 +40,24 @@ export const db = getFirestore(app);
 export const functions = getFunctions(app, "europe-west1");
 
 // 1. Initialisation silencieuse de l'authentification (mode démo / secours invité)
+export async function loginUtilisateurEmail(email, password) {
+  const cred = await signInWithEmailAndPassword(auth, String(email || "").trim(), String(password || ""));
+  return cred.user;
+}
+
+export async function registerUtilisateurEmail(email, password, displayName = "") {
+  const cred = await createUserWithEmailAndPassword(auth, String(email || "").trim(), String(password || ""));
+  const cleanName = String(displayName || "").trim();
+  if (cleanName) {
+    await updateProfile(cred.user, { displayName: cleanName });
+  }
+  return cred.user;
+}
+
+export async function resetPasswordEmail(email) {
+  await sendPasswordResetEmail(auth, String(email || "").trim());
+}
+
 export async function initStudentSession() {
   try {
     if (!auth.currentUser) {

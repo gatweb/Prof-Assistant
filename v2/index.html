@@ -132,8 +132,9 @@
               <span class="text-[10px] opacity-75" x-text="'Niv.' + getMascotStage().level"></span>
             </button>
 
-            <!-- Score d'Autonomie en direct -->
+            <!-- Score d'Autonomie en direct (mode scolaire) -->
             <span
+              x-show="brand.features.mascot"
               :class="getAutonomyBadgeInfo().color"
               class="text-[11px] px-2 py-1 border font-extrabold rounded-lg hidden xl:inline-block"
               title="Score d'autonomie sur la mission en cours (100 / 80 / 60 / 40)"
@@ -275,6 +276,55 @@
       <div x-show="loginError" class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium text-left">
         <span class="font-bold">⚠️</span> <span x-text="loginError"></span>
       </div>
+      <div x-show="authInfoMsg" class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium text-left">
+        <span class="font-bold">✅</span> <span x-text="authInfoMsg"></span>
+      </div>
+
+      <!-- Connexion / Inscription Email + Mot de passe (FormAssist / adultes) -->
+      <template x-if="brand.features.emailPasswordAuth">
+        <div class="mb-5 text-left space-y-3">
+          <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl text-xs font-extrabold">
+            <button type="button" @click="authMode = 'login'; loginError = ''; authInfoMsg = ''"
+              :class="authMode === 'login' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'"
+              class="py-1.5 rounded-lg transition cursor-pointer">Connexion</button>
+            <button type="button" @click="authMode = 'register'; loginError = ''; authInfoMsg = ''"
+              :class="authMode === 'register' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'"
+              class="py-1.5 rounded-lg transition cursor-pointer">Créer un compte</button>
+          </div>
+
+          <form @submit.prevent="connexionOuInscriptionEmail()" class="space-y-2.5">
+            <div x-show="authMode === 'register'">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nom & Prénom</label>
+              <input type="text" x-model="authDisplayName" autocomplete="name" placeholder="Ex: Marie Dupont"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:outline-none text-sm text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Adresse email</label>
+              <input type="email" x-model="authEmail" required autocomplete="email" placeholder="vous@entreprise.be"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:outline-none text-sm text-slate-900" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-[11px] font-bold text-slate-600">Mot de passe</label>
+                <button type="button" x-show="authMode === 'login'" @click="motDePasseOublie()"
+                  class="text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer">Mot de passe oublié ?</button>
+              </div>
+              <input type="password" x-model="authPassword" required :autocomplete="authMode === 'register' ? 'new-password' : 'current-password'" placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-600 focus:outline-none text-sm text-slate-900" />
+            </div>
+            <button type="submit" :disabled="loginLoading"
+              class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-sm transition cursor-pointer shadow-sm">
+              <span x-text="loginLoading ? 'Chargement...' : (authMode === 'register' ? 'Créer mon compte FormAssist' : 'Se connecter par email')"></span>
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="shrink mx-3 text-[11px] font-bold text-slate-400 uppercase">ou</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+        </div>
+      </template>
 
       <!-- Bouton Google Sign-In -->
       <button 
@@ -324,7 +374,7 @@
           :class="studentViewMode === 'hub' ? 'bg-blue-600 text-white' : 'bg-slate-900 hover:bg-slate-800 text-slate-300'"
           class="px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 shrink-0">
           <span>🏠</span>
-          <span>Mes cours</span>
+          <span x-text="brand.labels.coursesLabel">Mes cours</span>
         </button>
 
         <template x-if="studentViewMode !== 'hub' && currentCourse">
@@ -596,19 +646,24 @@
     <!-- ======================================================= -->
     <div x-show="activeTab !== 'prof' && studentViewMode === 'hub'" class="space-y-8">
       <!-- En-tête du Hub -->
-      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div :class="brand.id === 'formassist' ? 'from-slate-900 via-emerald-950 to-teal-950' : 'from-slate-900 via-blue-950 to-indigo-950'"
+           class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <span class="px-3 py-1 bg-white/10 text-blue-200 rounded-full text-xs font-extrabold uppercase tracking-wider">
-            Hub d'Apprentissage • Classe <span x-text="user.classe || '1A'"></span>
+            <span x-text="brand.labels.hubBadgePrefix">Hub d'Apprentissage</span>
+            <template x-if="brand.features.schoolClasses">
+              <span> • Classe <span x-text="user.classe || '1A'"></span></span>
+            </template>
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black mt-2">Mes Cours & Parcours</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
+          <h2 class="text-2xl sm:text-3xl font-black mt-2" x-text="brand.labels.hubTitle">Mes Cours & Parcours</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed" x-text="brand.labels.hubSubtitle">
             Choisis un cours pour explorer ses modules numérotés, consulter la théorie et réaliser tes missions interactives.
           </p>
         </div>
         <div class="flex items-center gap-3 flex-wrap">
-          <!-- Carte Mascotte Évolutive @lt_X (Phase 12) -->
+          <!-- Carte Mascotte Évolutive @lt_X (Phase 12 — mode scolaire) -->
           <div
+            x-show="brand.features.mascot"
             @click="skillTreeModalOpen = true"
             class="bg-white/10 hover:bg-white/15 border border-white/20 rounded-2xl px-4 py-3 flex items-center gap-3.5 cursor-pointer transition">
             <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-3xl shadow-inner animate-bounce"
@@ -629,14 +684,43 @@
             @click="ouvrirModalCodeAccesCours()"
             class="px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition cursor-pointer shadow-sm flex items-center gap-2">
             <span>🔑</span>
-            <span>J'ai un code de cours</span>
+            <span x-text="brand.id === 'formassist' ? 'Entrer un code d\'accès' : 'J\'ai un code de cours'">J'ai un code de cours</span>
           </button>
 
           <button
+            x-show="brand.features.mascot"
             @click="skillTreeModalOpen = true"
             class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition cursor-pointer shadow-sm flex items-center gap-2">
             <span>🌳</span>
             <span>Mon Arbre de Compétences</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Écran d'accueil élégant quand aucune formation n'est encore publiée (ex. démarrage FormAssist) -->
+      <div x-show="getFilteredHubCourses().length === 0" class="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 text-center shadow-xs space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-3xl">
+          🚀
+        </div>
+        <div class="max-w-lg mx-auto space-y-2">
+          <h3 class="text-xl font-black text-slate-900">Bienvenue sur <span x-text="brand.appName">FormAssist</span></h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Aucune formation n'est encore publiée dans votre catalogue. Si vous disposez d'un code d'accès fourni par votre formateur, saisissez-le ci-dessous — ou créez votre première formation depuis le Studio.
+          </p>
+        </div>
+        <div class="flex items-center justify-center gap-3 flex-wrap pt-2">
+          <button
+            @click="ouvrirModalCodeAccesCours()"
+            class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition cursor-pointer shadow-xs flex items-center gap-2">
+            <span>🔑</span>
+            <span>Saisir un code d'accès</span>
+          </button>
+          <button
+            x-show="teacherAuth.isTeacher"
+            @click="ouvrirEspaceProf(); activeProfSubTab = 'outils'; activeProfToolSubTab = 'studio'; initCourseStudio();"
+            class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition cursor-pointer shadow-xs flex items-center gap-2">
+            <span>🛠️</span>
+            <span>Créer ma première formation (Studio)</span>
           </button>
         </div>
       </div>
@@ -4898,29 +4982,29 @@
           <div class="space-y-2">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-200 text-xs font-extrabold">
-                <span>🎓</span> Espace Professeur
+                <span>🎓</span> <span x-text="brand.labels.teacherSpaceTitle">Espace Professeur</span>
               </span>
               <span x-show="firestoreSynced" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Synchronisé en direct
               </span>
-              <span x-show="classroomConnected" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-[11px] font-extrabold">
+              <span x-show="brand.features.classroom && classroomConnected" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-[11px] font-extrabold">
                 <span>🏫</span> Google Classroom actif (<span x-text="classroomCourses.length">0</span> cours)
               </span>
             </div>
 
-            <!-- Sélecteur de Classe Unique (pilote tout l'espace prof : copies, suivi et élèves) -->
+            <!-- Sélecteur de Classe / Cohorte Unique -->
             <div class="flex items-center gap-3 flex-wrap pt-1">
-              <h2 class="text-xl sm:text-2xl font-black tracking-tight">Classe affichée :</h2>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight" x-text="brand.labels.classLabel + ' affichée :'">Classe affichée :</h2>
               <div class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 px-3.5 py-2 rounded-2xl border border-white/20 transition">
                 <select 
                   x-model="selectedTeacherClass" 
                   @change="changerClasseEnseignant($event.target.value)"
                   class="bg-transparent font-black text-white text-sm sm:text-base cursor-pointer focus:outline-none">
-                  <option value="tous" class="text-slate-900 font-black">🌍 Toutes mes classes</option>
+                  <option value="tous" class="text-slate-900 font-black" x-text="'🌍 ' + brand.labels.allClassesLabel">🌍 Toutes mes classes</option>
                   <template x-for="card in getClassCardsSummary()" :key="card.id">
                     <option 
                       :value="card.id" 
-                      x-text="'Classe ' + card.id + (card.studentCount ? ' (' + card.studentCount + ' él.)' : '') + (card.isLinked ? ' • 🏫 Classroom' : '')" 
+                      x-text="brand.labels.classLabel + ' ' + card.id + (card.studentCount ? ' (' + card.studentCount + ')' : '') + (brand.features.classroom && card.isLinked ? ' • 🏫 Classroom' : '')" 
                       class="text-slate-900 font-bold" 
                       :selected="card.id === selectedTeacherClass"></option>
                   </template>
@@ -4929,15 +5013,17 @@
               <button
                 x-show="selectedTeacherClass !== 'tous'"
                 @click="changerClasseEnseignant('tous')"
-                class="text-xs font-bold text-indigo-300 hover:text-white underline cursor-pointer">
+                class="text-xs font-bold text-indigo-300 hover:text-white underline cursor-pointer"
+                x-text="'Voir : ' + brand.labels.allClassesLabel">
                 Voir toutes les classes
               </button>
             </div>
           </div>
 
-          <!-- Actions Principales Directes : Synchroniser Classroom en 1 clic + Inscrire un élève -->
+          <!-- Actions Principales Directes : Synchroniser Classroom (scolaire) + Inscrire un apprenant/élève -->
           <div class="flex items-center gap-2.5 flex-wrap">
             <button 
+              x-show="brand.features.classroom"
               @click="synchroniserToutesMesClassesClassroom()"
               :disabled="classroomAutoSyncLoading"
               class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-black text-xs transition shadow-sm flex items-center gap-2 cursor-pointer">
@@ -4949,27 +5035,27 @@
             <button 
               @click="modalAddStudentOpen = true"
               class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition border border-white/20 flex items-center gap-1.5 cursor-pointer">
-              <span>➕</span> Ajouter un élève
+              <span>➕</span> <span x-text="brand.labels.addStudentLabel">Ajouter un élève</span>
             </button>
           </div>
         </div>
 
         <!-- Notification retour Synchronisation Classroom ou Nouveaux élèves détectés -->
-        <div x-show="classroomAutoSyncSummary" class="mt-4 p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs font-extrabold flex items-center justify-between">
+        <div x-show="brand.features.classroom && classroomAutoSyncSummary" class="mt-4 p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs font-extrabold flex items-center justify-between">
           <span x-text="classroomAutoSyncSummary"></span>
           <button @click="classroomAutoSyncSummary = ''" class="text-emerald-200 hover:text-white font-black text-sm cursor-pointer" aria-label="Fermer">&times;</button>
         </div>
 
-        <div x-show="classroomNewStudentsDetected.length > 0" class="mt-4 p-3 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-xs font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div x-show="brand.features.classroom && classroomNewStudentsDetected.length > 0" class="mt-4 p-3 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-xs font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span>🔔 <strong x-text="classroomNewStudentsDetected.length"></strong> nouvel(aux) élève(s) repéré(s) dans vos cours Google Classroom !</span>
           <button @click="synchroniserNouveauxElevesDetectes()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs cursor-pointer shrink-0">
             ⚡ Les ajouter en 1 clic
           </button>
         </div>
 
-        <!-- Navigation Principale en 4 Grands Onglets Clairs (Zéro barre de défilement cachée !) -->
+        <!-- Navigation Principale en 4 Grands Onglets Clairs -->
         <div class="mt-6 pt-5 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <!-- 1. Copies à corriger -->
+          <!-- 1. Copies / Travaux à évaluer -->
           <button 
             @click="activeProfSubTab = 'copies'"
             :class="activeProfSubTab === 'copies' ? 'bg-indigo-600 text-white ring-2 ring-indigo-400/50 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'"
@@ -4977,8 +5063,8 @@
             <div class="flex items-center gap-3 min-w-0">
               <span class="text-2xl shrink-0">📥</span>
               <div class="min-w-0">
-                <div class="text-xs font-black truncate">1. Copies à corriger</div>
-                <div class="text-[11px] opacity-75 truncate">Corriger & valider les devoirs</div>
+                <div class="text-xs font-black truncate" x-text="brand.labels.tab1Title">1. Copies à corriger</div>
+                <div class="text-[11px] opacity-75 truncate" x-text="brand.labels.tab1Sub">Corriger & valider les devoirs</div>
               </div>
             </div>
             <span 
@@ -4987,7 +5073,7 @@
               x-text="getPendingSubmissionsCount()"></span>
           </button>
 
-          <!-- 2. Suivi & Notes de la Classe -->
+          <!-- 2. Suivi & Notes / Progression -->
           <button 
             @click="activeProfSubTab = 'matrice'"
             :class="activeProfSubTab === 'matrice' ? 'bg-indigo-600 text-white ring-2 ring-indigo-400/50 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'"
@@ -4995,22 +5081,22 @@
             <div class="flex items-center gap-3 min-w-0">
               <span class="text-2xl shrink-0">📊</span>
               <div class="min-w-0">
-                <div class="text-xs font-black truncate">2. Suivi & Notes</div>
-                <div class="text-[11px] opacity-75 truncate">Activité en direct & Bulletin</div>
+                <div class="text-xs font-black truncate" x-text="brand.labels.tab2Title">2. Suivi & Notes</div>
+                <div class="text-[11px] opacity-75 truncate" x-text="brand.labels.tab2Sub">Activité en direct & Bulletin</div>
               </div>
             </div>
           </button>
 
-          <!-- 3. Mes Classes & Élèves (Classroom) -->
+          <!-- 3. Classes & Élèves / Apprenants & Cohortes -->
           <button 
-            @click="activeProfSubTab = 'eleves'; if (classroomConnected && !classroomCourses.length) chargerCoursClassroom();"
+            @click="activeProfSubTab = 'eleves'; if (brand.features.classroom && classroomConnected && !classroomCourses.length) chargerCoursClassroom();"
             :class="(activeProfSubTab === 'eleves' || activeProfSubTab === 'classroom') ? 'bg-indigo-600 text-white ring-2 ring-indigo-400/50 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'"
             class="p-3.5 rounded-2xl text-left transition flex items-center justify-between gap-2 cursor-pointer">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="text-2xl shrink-0">🏫</span>
+              <span class="text-2xl shrink-0" x-text="brand.features.classroom ? '🏫' : '👥'">🏫</span>
               <div class="min-w-0">
-                <div class="text-xs font-black truncate">3. Classes & Classroom</div>
-                <div class="text-[11px] opacity-75 truncate">Élèves, import & devoirs</div>
+                <div class="text-xs font-black truncate" x-text="brand.labels.tab3Title">3. Classes & Classroom</div>
+                <div class="text-[11px] opacity-75 truncate" x-text="brand.labels.tab3Sub">Élèves, import & devoirs</div>
               </div>
             </div>
             <span 
@@ -5018,7 +5104,7 @@
               x-text="allClassStudents.length"></span>
           </button>
 
-          <!-- 4. Cours & Outils IA -->
+          <!-- 4. Cours / Formations & Outils IA -->
           <button 
             @click="activeProfSubTab = 'outils'; if (activeProfToolSubTab === 'studio') initCourseStudio();"
             :class="['outils', 'studio', 'forms', 'notebooklm', 'equipe'].includes(activeProfSubTab) ? 'bg-indigo-600 text-white ring-2 ring-indigo-400/50 shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'"
@@ -5026,8 +5112,8 @@
             <div class="flex items-center gap-3 min-w-0">
               <span class="text-2xl shrink-0">🛠️</span>
               <div class="min-w-0">
-                <div class="text-xs font-black truncate">4. Cours & Outils IA</div>
-                <div class="text-[11px] opacity-75 truncate">Studio, Quiz Forms & Équipe</div>
+                <div class="text-xs font-black truncate" x-text="brand.labels.tab4Title">4. Cours & Outils IA</div>
+                <div class="text-[11px] opacity-75 truncate" x-text="brand.labels.tab4Sub">Studio, Quiz Forms & Équipe</div>
               </div>
             </div>
           </button>

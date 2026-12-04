@@ -1,6 +1,9 @@
 import { 
   initStudentSession, 
   loginUtilisateurGoogle,
+  loginUtilisateurEmail,
+  registerUtilisateurEmail,
+  resetPasswordEmail,
   loginProfesseurGoogle, 
   deconnexionGlobale,
   logoutProfesseur, 
@@ -14,6 +17,7 @@ import {
   cleanDuplicatesAndArchiveOldStudentsInDb
 } from '../services/firebase.js';
 import { AVAILABLE_CLASSES } from '../services/teachers-config.js';
+import { BRAND } from '../config/brand.js';
 import {
   isClassroomConnected,
   getClassroomToken,
@@ -32,6 +36,11 @@ export function createAuthStore() {
     isGuestMode: false,
     loginLoading: false,
     loginError: '',
+    authMode: 'login', // 'login' | 'register'
+    authEmail: '',
+    authPassword: '',
+    authDisplayName: '',
+    authInfoMsg: '',
     modalClassChoiceOpen: false,
     classroomDetectedClass: null,
     // true dès que la classe vient de la fiche officielle `users` (gérée par le professeur) :
@@ -65,8 +74,8 @@ export function createAuthStore() {
     user: {
       id: '',
       email: '',
-      nom: 'Élève',
-      classe: '1A',
+      nom: BRAND.labels.student,
+      classe: BRAND.features.schoolClasses ? '1A' : 'PRO',
       photoURL: '',
       xp: 0,
       avatar: 'robot',
@@ -223,6 +232,67 @@ export function createAuthStore() {
         if (err.code !== 'auth/popup-closed-by-user') {
           this.loginError = "Erreur de connexion : " + (err.message || "Veuillez réessayer.");
         }
+      } finally {
+        this.loginLoading = false;
+      }
+    },
+
+    async connexionOuInscriptionEmail() {
+      const email = String(this.authEmail || '').trim();
+      const password = String(this.authPassword || '');
+      const displayName = String(this.authDisplayName || '').trim();
+      this.loginError = '';
+      this.authInfoMsg = '';
+
+      if (!email || !email.includes('@')) {
+        this.loginError = "Veuillez saisir une adresse email valide.";
+        return;
+      }
+      if (password.length < 6) {
+        this.loginError = "Le mot de passe doit contenir au moins 6 caractères.";
+        return;
+      }
+
+      this.loginLoading = true;
+      try {
+        if (this.authMode === 'register') {
+          await registerUtilisateurEmail(email, password, displayName || email.split('@')[0]);
+        } else {
+          await loginUtilisateurEmail(email, password);
+        }
+        this.authPassword = '';
+      } catch (err) {
+        const code = err?.code || '';
+        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+          this.loginError = "Email ou mot de passe incorrect.";
+        } else if (code === 'auth/email-already-in-use') {
+          this.loginError = "Un compte existe déjà avec cet email. Connectez-vous plutôt.";
+        } else if (code === 'auth/weak-password') {
+          this.loginError = "Mot de passe trop faible (minimum 6 caractères).";
+        } else if (code === 'auth/operation-not-allowed') {
+          this.loginError = "La connexion par email/mot de passe doit être activée dans Firebase Console → Authentication → Méthode de connexion.";
+        } else {
+          this.loginError = "Erreur : " + (err?.message || "Veuillez réessayer.");
+        }
+      } finally {
+        this.loginLoading = false;
+      }
+    },
+
+    async motDePasseOublie() {
+      const email = String(this.authEmail || '').trim();
+      this.loginError = '';
+      this.authInfoMsg = '';
+      if (!email || !email.includes('@')) {
+        this.loginError = "Saisissez d'abord votre adresse email ci-dessus pour recevoir le lien de réinitialisation.";
+        return;
+      }
+      this.loginLoading = true;
+      try {
+        await resetPasswordEmail(email);
+        this.authInfoMsg = "Un email de réinitialisation de mot de passe vient d'être envoyé à " + email + ".";
+      } catch (err) {
+        this.loginError = "Impossible d'envoyer l'email : " + (err?.message || "vérifiez l'adresse.");
       } finally {
         this.loginLoading = false;
       }

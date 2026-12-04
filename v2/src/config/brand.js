@@ -66,6 +66,8 @@ const BRAND_PROFILES = {
       mascot: true,
       /** Active le sélecteur de classe scolaire (1A, 3TB...) */
       schoolClasses: true,
+      /** Active la connexion Email / Mot de passe (réservé aux adultes sur FormAssist) */
+      emailPasswordAuth: false,
       /** Active la monétisation / accès payant (Phase 2 FormAssist) */
       payments: false
     },
@@ -74,13 +76,27 @@ const BRAND_PROFILES = {
       students: "Élèves",
       teacher: "Professeur",
       teacherSpace: "Espace Prof",
+      teacherSpaceTitle: "Espace Professeur",
       teacherBadge: "Enseignant validé",
       classLabel: "Classe",
       classesLabel: "Classes",
+      allClassesLabel: "Toutes mes classes",
+      addStudentLabel: "Ajouter un élève",
       courseLabel: "Cours",
       coursesLabel: "Mes cours",
       courseCodeLabel: "Code cours",
-      bulletinLabel: "Bulletin"
+      bulletinLabel: "Bulletin",
+      hubBadgePrefix: "Hub d'Apprentissage",
+      hubTitle: "Mes Cours & Parcours",
+      hubSubtitle: "Choisis un cours pour explorer ses modules numérotés, consulter la théorie et réaliser tes missions interactives.",
+      tab1Title: "1. Copies à corriger",
+      tab1Sub: "Corriger & valider les devoirs",
+      tab2Title: "2. Suivi & Notes",
+      tab2Sub: "Activité en direct & Bulletin",
+      tab3Title: "3. Classes & Classroom",
+      tab3Sub: "Élèves, import & devoirs",
+      tab4Title: "4. Cours & Outils IA",
+      tab4Sub: "Studio, Quiz Forms & Équipe"
     }
   },
   formassist: {
@@ -101,6 +117,8 @@ const BRAND_PROFILES = {
       mascot: false,
       /** Remplacé par des groupes / cohortes de formation */
       schoolClasses: false,
+      /** Connexion Email / Mot de passe activée pour les apprenants adultes & entreprises */
+      emailPasswordAuth: true,
       /** Préparé pour Stripe / codes d'accès entreprise */
       payments: true
     },
@@ -109,13 +127,27 @@ const BRAND_PROFILES = {
       students: "Apprenants",
       teacher: "Formateur",
       teacherSpace: "Espace Formateur",
+      teacherSpaceTitle: "Espace Formateur",
       teacherBadge: "Formateur certifié",
       classLabel: "Cohorte",
       classesLabel: "Cohortes",
+      allClassesLabel: "Toutes les cohortes",
+      addStudentLabel: "Ajouter un apprenant",
       courseLabel: "Formation",
       coursesLabel: "Mes formations",
       courseCodeLabel: "Code d'accès",
-      bulletinLabel: "Attestation & Suivi"
+      bulletinLabel: "Attestation & Suivi",
+      hubBadgePrefix: "Espace Formation Pro",
+      hubTitle: "Mes Formations",
+      hubSubtitle: "Sélectionnez une formation pour accéder aux modules, supports pratiques et ateliers interactifs.",
+      tab1Title: "1. Travaux à évaluer",
+      tab1Sub: "Relire & valider les ateliers",
+      tab2Title: "2. Suivi & Progression",
+      tab2Sub: "Activité en direct & Attestations",
+      tab3Title: "3. Apprenants & Cohortes",
+      tab3Sub: "Participants, groupes & suivi",
+      tab4Title: "4. Formations & Studio IA",
+      tab4Sub: "Studio de cours, Quiz & Équipe"
     }
   }
 };
